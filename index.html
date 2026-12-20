@@ -56,6 +56,72 @@ body{background:radial-gradient(ellipse at 15% 3%,#1a4161a6 0,transparent 34%),r
 .career-verdict.won{color:#9de7b4}.career-verdict.lost{color:#efa2a6}.cert-class{font-weight:800;letter-spacing:.13em}.cert-title{letter-spacing:.08em;font-weight:800}.cert-ranking{border-top:1px solid color-mix(in srgb,var(--cert-color) 32%,transparent);padding-top:14px}.cert-peak{background:#090e1866}
 @media(max-width:600px){.certificate{padding:23px 17px;outline-offset:-5px}.cert-award{margin-top:13px;gap:6px}.cert-award i{min-width:12px}.award-art{width:clamp(134px,39vw,182px)}.career-verdict{font-size:12px}.cert-brand b{white-space:nowrap}.cert-name h1{font-size:clamp(33px,9vw,57px)}}
 
+/* V9 — decision-led story, automatic seasons */
+.journey-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 10px}
+.journey-year{font-weight:850;font-size:21px;color:#a5d8ff;font-variant-numeric:tabular-nums}
+.journey-year span{font-weight:600;font-size:15px;color:#aebdd1}
+.journey-head h1{font-size:clamp(28px,5vw,43px);line-height:1.14;overflow-wrap:anywhere;margin:5px 0}
+.journey-head p{font-size:14px;color:#c5d4e7;margin:4px 0}
+.journey-state{flex:none;display:flex;align-items:center;gap:7px;font-size:13px;color:#83e0bc;background:#143f3950;border:1px solid #447c6c;border-radius:24px;padding:7px 11px}
+.journey-state>span{display:block;width:7px;height:7px;border-radius:50%;background:#83e0bc}
+.journey-state.waiting{color:#ffdb93;background:#44382166;border-color:#b49962}
+.journey-state.waiting>span{background:#ffdb93}
+.journey-progress{height:4px;background:#263953;overflow:hidden;border-radius:5px;margin-bottom:14px}
+.journey-progress i{display:block;height:100%;background:linear-gradient(90deg,#7ac9ff,#d6baff,#ff817c);transition:width .25s ease}
+.journey-overview{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:9px}
+.journey-overview>div{display:grid;gap:3px;padding:11px;background:#14233a;border:1px solid #344966;border-radius:9px;min-width:0}
+.journey-overview span,.compact-stats span{font-size:12px;color:#acbed5}
+.journey-overview b{font-size:16px;color:#f3f8ff;line-height:1.25;overflow-wrap:anywhere}
+.compact-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:16px}
+.compact-stats>div{display:grid;gap:2px;background:#111f32;padding:7px 3px;border-radius:6px;text-align:center;border:1px solid #2c405b}
+.compact-stats strong{font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.decision-panel{padding:22px;background:radial-gradient(ellipse at 100% 0%,#713b563d,transparent 64%),linear-gradient(145deg,#253653,#15243c);border:1px solid #bd91c4;border-radius:16px;box-shadow:0 14px 45px #03081d66;margin:0 0 15px}
+.decision-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:750;color:#f9d895;letter-spacing:.03em}
+.decision-kicker span:last-child{font-weight:500;color:#c4d5eb}
+.decision-panel h2{margin:10px 0 8px;color:white;font-size:clamp(23px,4vw,30px);line-height:1.25}
+.decision-desc{margin:0 0 17px;font-size:16px;color:#e2eaf6;line-height:1.6}
+.decision-options{display:grid;gap:9px}
+.decision-option{text-align:left;display:flex;align-items:center;gap:12px;padding:14px 13px;border:1px solid #53708e;background:#101c30;border-radius:10px;min-height:72px;width:100%;font-family:inherit;color:#f5f8ff;cursor:pointer}
+.decision-option:hover,.decision-option:focus-visible{background:#244366;border-color:#92caff}
+.decision-option.risky{border-color:#b76c76;background:#31212d}
+.decision-option.risky small{color:#ffc0c0}
+.choice-letter{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#263e5e;border:1px solid #526f91;color:#dcecff;font-size:15px;font-weight:850}
+.choice-content{display:grid;gap:5px;flex:1;min-width:0}
+.choice-content b{font-size:17px;line-height:1.25;color:#f5f8ff}
+.choice-content small{font-size:13px;line-height:1.35;color:#b8cae1;overflow-wrap:anywhere}
+.choice-arrow{color:#a6c4e8;font-size:25px;line-height:1}
+.choice-feedback{display:grid;gap:4px;padding:11px 13px;background:#183b3559;color:#a3e7cf;border:1px solid #426b63;border-radius:9px;margin-bottom:12px;font-size:14px}
+.choice-feedback span{color:#c2dcd5;font-size:13px}
+.live-story{border:1px solid #344966;background:#111d31;border-radius:12px;padding:13px;margin:0 0 12px}
+.live-story-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:0 3px 5px}
+.live-story-head h2{font-size:19px;margin:0}
+.live-story-head>span{font-size:13px;color:#adc4df}
+.live-story .event{padding:11px;margin:7px 0}
+.live-story .event:last-child{margin-bottom:0}
+.event.decision{background:#21374b;border-left-color:#8cdac4}
+.event.decision strong{color:#b1f4db}
+.career-trophies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.career-trophies>div{display:grid;gap:4px;place-items:center;padding:10px 4px;border:1px solid #354a65;border-radius:7px;background:#17253b}
+.career-trophies b{font-size:24px;color:#d8e6f7}.career-trophies>div:nth-child(1) b{color:#ffd68e}.career-trophies>div:nth-child(2) b{color:#cdaaff}
+.career-trophies span{font-size:12px;color:#b7c9e0;text-align:center}
+.journey-details{border:1px solid #3a506a;background:#142136;border-radius:9px;margin:8px 0;padding:0 12px}
+.journey-details>summary{cursor:pointer;padding:13px 0;color:#d2e0f0;font-weight:700;font-size:15px}
+.profile-details{padding-bottom:9px}.profile-details .seasonbar{margin-top:9px}.profile-details .statuspanel{margin-top:9px}
+.ending-panel{padding:18px;margin-bottom:15px;border-radius:12px;border:1px solid #4a7a73;background:#163a365c}
+.ending-panel.ending-failure{border-color:#b36b78;background:#37232e}
+.ending-panel h2{font-size:23px;margin:0 0 7px}.ending-panel p{font-size:15px;line-height:1.6;margin:0;color:#e3ebf5}
+.ending-choices{display:grid;gap:6px;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff24;font-size:14px}
+.ending-choices>div{display:flex;gap:10px;color:#cfdeee}.ending-choices>div span{color:#aebdd0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .journey-head{padding:16px 0 8px;gap:6px}.journey-state{font-size:11px;padding:6px 8px}.journey-head p{font-size:13px}
+ .journey-overview{gap:5px}.journey-overview>div{padding:9px 6px}.journey-overview b{font-size:13px}
+ .journey-overview span,.compact-stats span{font-size:11px}.compact-stats strong{font-size:18px}
+ .decision-panel{padding:14px}.decision-panel h2{font-size:23px}.decision-desc{font-size:15px;margin-bottom:13px}
+ .decision-option{gap:9px;padding:12px 9px;min-height:67px}.choice-letter{width:28px;height:28px}.choice-content b{font-size:16px}.choice-content small{font-size:12px}
+ .live-story{padding:10px}.live-story .event strong{font-size:17px}.live-story .event p{font-size:15px}
+ .career-trophies span{font-size:11px}.career-trophies b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.journey-progress i{transition:none}}
 </style></head>
 <body>
 <div class="app">
@@ -258,7 +324,7 @@ function peakRankLabel(s){return s.radiantBest?'无畏战魂 · '+s.radiantRegio
 const deltaText=(before,after)=>KEYS.map((k,i)=>{let d=score(after[k])-score(before[k]);return d?LABELS[i]+' '+(d>0?'+':'−')+Math.abs(d):''}).filter(Boolean).join(' · ');
 function event(s,title,desc,type='',month=null){s.log.push({age:s.age,year:s.year,month:month??(s.phase>=0?PHASES[s.phase][0]:''),title,desc,type})}
 function init(talents,alloc,region='CN',route='open',identity={}){
-let s={age:12,year:2020,phase:-1,stats:{fund:alloc[0],talent:alloc[1],mind:alloc[2],reaction:alloc[3],team:alloc[4]},best:0,tier:0,peak:0,rank:'未定级',teamName:'无战队',region,route,initialRoute:route,focus:'balanced',main:null,role:null,champ:0,trophy:0,gcChamp:0,mvp:0,wins:0,losses:0,proYears:0,log:[],ach:[],talents,done:false,season:null,teacher:false,trialBoost:0,communityWins:0,challengerWins:0,contracts:0,name:identity.name||'匿名选手',id:identity.id||'Player',gender:identity.gender||'male',originRegion:region,country:countryFor(region),countries:[],teamHistory:[],teammates:[],formerTeammates:[],mastery:{},fame:0,luck:0,partner:null,partnerYears:0,lifeFlags:[],injury:0,termination:null,internationalTop:0,streamer:false,streamYears:0,leaderboards:[],rankedPeak:0,regionsServed:[],crisis:0,accident:false,rankPeak:"未定级",rankOffset:0,radiantNow:null,radiantBest:null,radiantRegion:null,radiantRecords:{},heroTitles:{},weapon:null,skin:null,skinCollection:[],skinAmbassador:null,skinNews:[]};s.countries.push(s.country);
+let s={age:12,year:2020,phase:-1,stats:{fund:alloc[0],talent:alloc[1],mind:alloc[2],reaction:alloc[3],team:alloc[4]},best:0,tier:0,peak:0,rank:'未定级',teamName:'无战队',region,route,initialRoute:route,focus:'balanced',main:null,role:null,champ:0,trophy:0,gcChamp:0,mvp:0,wins:0,losses:0,proYears:0,log:[],ach:[],talents,done:false,season:null,teacher:false,trialBoost:0,communityWins:0,challengerWins:0,contracts:0,name:identity.name||'匿名选手',id:identity.id||'Player',gender:identity.gender||'male',originRegion:region,country:countryFor(region),countries:[],teamHistory:[],teammates:[],formerTeammates:[],mastery:{},fame:0,luck:0,partner:null,partnerYears:0,lifeFlags:[],injury:0,termination:null,internationalTop:0,streamer:false,streamYears:0,leaderboards:[],rankedPeak:0,regionsServed:[],crisis:0,accident:false,rankPeak:"未定级",rankOffset:0,radiantNow:null,radiantBest:null,radiantRegion:null,radiantRecords:{},heroTitles:{},weapon:null,skin:null,skinCollection:[],skinAmbassador:null,skinNews:[]};s.countries.push(s.country);if(identity.interactive)s.branch={path:'explore',tick:0,choices:[],seen:[],decision:null,last:null,cooldown:0,failed:false,formBoost:0,prep:0};
 for(let t of talents){for(const [k,v] of Object.entries(t.effects))s.stats[k]+=v;if(t.rarity==='divine')unlocked(s,'divine')}
 fix(s);s.aptitude={...s.stats};s.best=rating(s);event(s,'新游戏诞生','无畏契约正式上线。你第一次接触这个全新的竞技世界。','major','6月');event(s,'新角色发布 · 芮娜 / 奇乐 / 斯凯','新角色在 2020 年陆续登场，你开始认识不同位置的玩家。','','版本更新');event(s,'VCT 正式宣布','2020 年 11 月，官方宣布 2021 VALORANT Champions Tour：挑战者赛、大师赛和全球冠军赛的电竞体系即将到来。','major','11月');event(s,'你的电竞故事开始','初始天赋：'+talents.map(t=>t.name).join('、')+'。你暂时还只是普通玩家。','good','');return s}
 function availableAgents(year){return [...BASE_AGENTS,...Object.entries(AGENT_RELEASES).filter(([y])=>Number(y)<=year).flatMap(([,x])=>x)]}
@@ -376,7 +442,7 @@ if(s.age===13)event(s,'同学组建小队','放学后，你和同学约好在合
 if(s.age===14)event(s,'第一次社区赛','你参加了一场虚构社区友谊赛。虽然还不成熟，但赛后复盘让你发现了比赛的乐趣。','good');
 if(s.age===15){event(s,'老师注意到你的天赋','老师发现你对团队协作、数据分析和战术复盘很感兴趣，鼓励你保持学业，并合理发展电竞兴趣。','good');s.teacher=true;s.trialBoost+=1.0;effects(s,{talent:.65,mind:.5})}
 if(s.age>=14&&s.age<=17&&Math.random()<clamp((rating(s)-8)/12,.20,.88)){s.communityWins++;event(s,'校园 / 社区赛表现亮眼','你们拿下了一个模拟社区杯的好成绩。队友开始认真思考加入更正式的队伍。','good');effects(s,{team:.4,talent:.3})}
-if(s.age>=16&&s.tier===0&&rating(s)+s.trialBoost+(has(s,'coach')||has(s,'scout')?2:0)+rand(-2,3)>=13.5){
+if(s.age>=16&&s.tier===0&&(!s.branch||s.branch.youth!==false)&&rating(s)+s.trialBoost+(has(s,'coach')||has(s,'scout')?2:0)+rand(-2,3)>=13.5){
 s.tier=1;s.teamName=choose(CL_NAMES)+' 青训';unlocked(s,'youth');event(s,'收到学院试训邀请',s.teamName+' 的虚构教练注意到你的排位和团队表现，邀请你参加适龄青训模拟赛。','major');effects(s,{mind:.4,team:.25})}
 if(s.age===17&&s.tier===1)event(s,'青训邀请赛','你和同龄选手参加了模拟学院赛，教练把复盘能力与团队配合列入考察。','good');
 story(s);developPool(s,true);skinStory(s);if(s.phase!==5)updateRank(s);statChecks(s);
@@ -416,7 +482,7 @@ if(s.age>=18){let charm=has(s,'stageCharm')||has(s,'mediaStar')||has(s,'spotligh
 if(Math.random()< (charm?.25:.055)+Math.min(.20,s.fame/350)){
 event(s,s.fame>=40?'人气选手 · 直播邀约':'社群里的新面孔',s.fame>=40?'观众喜欢你的比赛表现、表达风格与个人故事。你接受了虚构直播和公开活动邀请，增加了模拟收入。':'公开复盘和比赛片段被观众发现，更多人开始关注你的职业发展。','good');effects(s,{fund:s.fame>=40?2.4:.6});s.fame+=4}
 if(s.fame>=60)unlocked(s,'celebrity');
-if(!s.streamer&&s.age>=20&&(s.fame>=32||s.tier<3&&rating(s)>=20&&Math.random()<.26)){s.streamer=true;unlocked(s,'streamer');event(s,'直播生涯开启','你的直播内容吸引了一批观众。你在模拟职业或排位之外，开辟了新的电竞发展路线。','major')}
+if(!s.streamer&&(!s.branch||s.branch.path==='creator'||s.branch.content)&&s.age>=20&&(s.fame>=32||s.tier<3&&rating(s)>=20&&Math.random()<.26)){s.streamer=true;unlocked(s,'streamer');event(s,'直播生涯开启','你的直播内容吸引了一批观众。你在模拟职业或排位之外，开辟了新的电竞发展路线。','major')}
 if(s.streamer){s.streamYears++;s.fame+=rating(s)>=23?4:2;effects(s,{fund:Math.random()<.12?-1.4:rand(1,3)});if(s.streamYears===1||Math.random()<.28)event(s,'直播事业 · '+audienceLevel(s),'你通过比赛讲解、教学与个人风格积累观众，获得模拟直播收入。','good')}}
 
 }
@@ -480,6 +546,7 @@ s.offer={type,options};event(s,type==='sign'?'收到职业邀约！':'转会窗�
 function chooseOffer(s,club){
 let offer=s.offer;if(!offer)return false;
 if(club==='stay'&&offer.type==='transfer'){event(s,'选择留队','你和当前战队续约，继续磨合与争夺荣誉。','good')}
+else if(club==='stay'&&offer.type==='sign'&&s.branch){s.branch.cooldown=s.year+1;event(s,'暂缓职业签约','你决定先积累实力与资金，留待下一次机会。','good')}
 else{let o=offer.options.find(o=>o.club===club);if(!o)return false;
 let old=s.teamName;if(o.region!==s.region||o.country!==s.country)relocate(s,o.region,o.club,'选择了新的职业邀约',o.country);
 if(offer.type==='sign')sign(s,o.club,o.country);
@@ -487,7 +554,8 @@ else{s.contracts++;event(s,'休赛期转会 · '+teamDisplay(o.club),'你离开 
 s.offer=null;finishSeason(s);s.pendingPhase=true;statChecks(s);return true
 }
 function tryouts(s){
-const r=rating(s),boost=Math.min(3,s.trialBoost)+(has(s,'mentor')?1.4:0)+(has(s,'unluckyTrial')?-1.6:0)+(has(s,'genius')||has(s,'chosen')||has(s,'prodigy')?1.7:0)+(s.tier===1?.8:s.tier===2?1.25:0);
+if(s.branch&&s.tier!==3&&(s.branch.path!=='pro'||s.year<s.branch.cooldown))return;
+const r=rating(s),boost=Math.min(3,s.trialBoost)+(has(s,'mentor')?1.4:0)+(has(s,'unluckyTrial')?-1.6:0)+(has(s,'genius')||has(s,'chosen')||has(s,'prodigy')?1.7:0)+(s.tier===1?.8:s.tier===2?1.25:0)+(s.branch?Math.min(.9,s.branch.prep):0);
 if(s.route==='gc'){
 if(s.tier<2&&s.age>=18&&r+rand(-2,2)>=12.5){s.tier=2;s.teamName=choose(GC_TEAMS[s.region]);unlocked(s,'pro');event(s,'加入 Game Changers · '+s.teamName,'你以符合该赛道资格的虚构选手身份加入改变者赛，开启独立的职业发展路线。','major')}
 if(s.age>=20&&s.tier===2&&r>=18.5&&Math.random()<.23){s.route='open';s.teamName=choose(CL_NAMES)+' Challengers';event(s,'转向开放赛道','在虚构的独立试训中，你决定从改变者赛转向开放挑战者赛。此举并非自动晋级 VCT。','major')}
@@ -495,15 +563,15 @@ return
 }
 if(s.crisis&&resolveCrisis(s))return;
 if(s.tier===3){if(s.age>20&&Math.random()<.20)makeOffers(s,'transfer');return}
-if(s.age>=18&&s.age<=26&&s.tier<=1&&r+boost+rand(-2,2) >=19.65&&Math.random()<.39){s.tier=2;s.teamName=choose(CL_NAMES)+' Challengers';unlocked(s,'pro');event(s,'从青训到挑战者赛','你加入独立挑战者战队 '+s.teamName+'，先从次级联赛打出自己的名字。','major')}
+if(s.age>=18&&s.age<=26&&s.tier<=1&&r+boost+rand(-2,2) >=(s.branch?20.35:19.65)&&Math.random()<(s.branch?.34:.39)){s.tier=2;s.teamName=choose(CL_NAMES)+' Challengers';unlocked(s,'pro');event(s,'从青训到挑战者赛','你加入独立挑战者战队 '+s.teamName+'，先从次级联赛打出自己的名字。','major')}
 else if(s.age>=18&&s.tier===0&&r+rand(-1,2)>=12){s.tier=1;s.teamName=choose(CL_NAMES)+' 学院队';unlocked(s,'youth');event(s,'学院队试训','你进入学院队，开始参与虚构地区学院赛。','good')}
-if(s.age<=26&&s.tier===2&&r+(has(s,'genius')||has(s,'chosen')||has(s,'prodigy')?1.1:0)+rand(-2,2)>=19.65&&Math.random()<(has(s,'unluckyTrial')?.25:has(s,'luckyStar')||has(s,'destiny')?.72:.38))makeOffers(s,'sign')
+if(s.age<=26&&s.tier===2&&r+(has(s,'genius')||has(s,'chosen')||has(s,'prodigy')?1.1:0)+rand(-2,2)>=(s.branch?20.35:19.65)&&Math.random()<(has(s,'unluckyTrial')?.25:has(s,'luckyStar')||has(s,'destiny')?.72:s.branch?.34:.38))makeOffers(s,'sign')
 }
 function startSeason(s){
-s.age++;s.year++;s.phase=0;grow(s);revealYear(s);developPool(s);lifeEvent(s);if(s.done)return;storyOpportunity(s);tryouts(s);rememberTeam(s);if(s.offer){s.season=null;return}finishSeason(s)
+s.age++;s.year++;s.phase=0;if(s.branch&&s.branch.path==='creator'&&!s.streamer&&s.age===18)branchCreator(s);if(s.branch&&s.branch.path==='study'&&s.age>=18){effects(s,{fund:1.8,mind:.25});s.focus='balanced'}grow(s);revealYear(s);developPool(s);lifeEvent(s);if(s.done)return;storyOpportunity(s);tryouts(s);rememberTeam(s);if(s.offer){s.season=null;return}finishSeason(s)
 }
 function finishSeason(s){
-s.season=makeSeason(s);if(s.injury){s.season.form-=1.8;s.injury=0}if(s.tier===3){s.proYears++;effects(s,{fund:.9});event(s,'职业赛季开启 · '+teamDisplay(s.teamName),'这是你的第 '+s.proYears+' 个 VCT 赛季，训练侧重：'+FOCUS.find(x=>x[0]===s.focus)[1]+'。','', '1月')}
+s.season=makeSeason(s);if(s.injury){s.season.form-=1.8;s.injury=0}if(s.branch){s.season.form+=s.branch.formBoost;s.branch.formBoost=0}if(s.tier===3){s.proYears++;if(s.branch&&s.branch.content)unlocked(s,'creatorToPro');effects(s,{fund:.9});event(s,'职业赛季开启 · '+teamDisplay(s.teamName),'这是你的第 '+s.proYears+' 个 VCT 赛季，训练侧重：'+FOCUS.find(x=>x[0]===s.focus)[1]+'。','', '1月')}
 else event(s,'新赛季开启',s.route==='gc'?'Game Changers 改变者赛开启，目标：国际赛资格。':s.tier===2?'挑战者赛新赛季开启，目标是地区成绩及 Stage 2 附加赛机会。':'争取社区赛或青训赛成绩。','', '1月')
  }
 function competitorStrength(s){return 21.3+rand(-27,27)/10+(Math.random()<.16?.7:0)}
@@ -537,7 +605,7 @@ function tournament(s,kind){
 let season=s.season,isChamp=kind==='champ',size=isChamp?16:12,seed=isChamp?season.champSeed:season.seeds[kind];let name=isChamp?'Champions 全球冠军赛':kind===0?'Masters I 大师赛':'Masters II 大师赛';
 if(!seed){outcome(s,isChamp?5:kind===0?1:3,false,'未晋级');event(s,'观看 '+name,'本次你未获得参赛资格。你和队友一起观赛。','');return}
 if(s.year===2026)name+=isChamp?' · 上海':kind===0?' · 圣地亚哥':' · 伦敦';
-let accident=matchAccident(s),form=(accident?-100:0)+23.7+(rating(s)-19.5)*.80+season.form+rand(-31,31)/10-(has(s,'tilt')?.65:0)+(seed===1?.45:0)+(has(s,'clutch')?.35:0)+(has(s,'eco')?.13:0);let rivals=globalOpponents(s,size,kind).map(t=>({t,p:competitorStrength(s)+(isChamp?3.43:1.20)+rand(-15,15)/10}));let table=[...rivals,{t:s.teamName,p:form}].sort((a,b)=>b.p-a.p);let place=table.findIndex(x=>x.t===s.teamName)+1;let rival=place===1?table[1].t:table[0].t;let playoff=place<=8;let round=place===1?'冠军':place===2?'亚军':place<=4?'四强':place<=8?'八强':'小组 / 瑞士轮出局';
+let accident=matchAccident(s),form=(accident?-100:0)+23.7+(rating(s)-19.5)*.80+season.form+rand(-31,31)/10-(has(s,'tilt')?.65:0)+(seed===1?.45:0)+(has(s,'clutch')?.35:0)+(has(s,'eco')?.13:0);let rivals=globalOpponents(s,size,kind).map(t=>({t,p:competitorStrength(s)+(isChamp?3.43:1.20)+(s.branch?(isChamp?.78:.45):0)+rand(-15,15)/10}));let table=[...rivals,{t:s.teamName,p:form}].sort((a,b)=>b.p-a.p);let place=table.findIndex(x=>x.t===s.teamName)+1;let rival=place===1?table[1].t:table[0].t;let playoff=place<=8;let round=place===1?'冠军':place===2?'亚军':place<=4?'四强':place<=8?'八强':'小组 / 瑞士轮出局';
 if(isChamp)season.champResult=place;else season.masters[kind]=place;outcome(s,isChamp?5:kind===0?1:3,place===1,place===1?'冠军':'第 '+place+' 名 · 未夺冠');
 let detail='以本赛区 '+seed+' 号种子身份参赛。';if(place<=4)s.internationalTop++;s.fame+=place===1?12:place<=4?4:1;
 if(place===1){detail+='决赛与 '+teamDisplay(rival)+' 展开激烈对决，最终以 '+choose(['3:1','3:2'])+' 捧杯。';if(isChamp){s.champ++;unlocked(s,'champ');if(s.champ>=2)unlocked(s,'double');effects(s,{fund:2,team:.5})}else{s.trophy++;unlocked(s,'trophy');effects(s,{fund:1.2,team:.4})}}
@@ -579,7 +647,7 @@ else{watchInternational(s,p);story(s)};
 }
 }
 function endCareer(s){s.done=true;if(careerRankings(s).pro!==null&&careerRankings(s).pro<=10)unlocked(s,'top10');unlocked(s,'start');if(s.peak<3)unlocked(s,'creator');event(s,'28岁 · 生涯结算',s.peak>=3?'你带着职业荣誉退役，开启新篇章。':'你开启下一段人生。','major','休赛期')}
-function advance(s){if(s.done||s.offer)return;let before={...s.stats},prevLog=s.log.length;
+function simulateStep(s){if(s.done||s.offer)return;let before={...s.stats},prevLog=s.log.length;
 if(s.age<17){s.age++;s.year++;earlyYear(s);rememberTeam(s)}
 else{
 if(s.pendingPhase){s.pendingPhase=false}else if(s.phase===-1||s.phase===5){if(s.age>=28){endCareer(s);return}startSeason(s);if(s.done){statChecks(s);if(careerRankings(s).pro!==null&&careerRankings(s).pro<=10)unlocked(s,'top10');return}if(s.offer){statChecks(s);return}}
@@ -605,15 +673,138 @@ if(s.phase!==5)updateRank(s);statChecks(s);
 }
 if(s.log.length>prevLog){let d=deltaText(before,s.stats);if(d)s.log[s.log.length-1].delta=d}
 }
-const careerSuccess=s=>s.peak===3||s.gcChamp>0||s.champ>0;
-function getEnding(s){if(s.termination==='逝世')return ['未竟的生涯','虚构角色因突发疾病离世，已取得的荣誉与经历仍然被记录。'];if(s.termination)return ['提前谢幕','在尊重健康和生活的前提下结束职业阶段，过往的努力和荣誉仍然属于这段人生。'];if(s.champ>=2)return ['传奇王朝','不止一次赢得年度最高荣誉，属于你的电竞时代。'];if(s.champ)return ['世界冠军','你站上 Champions 的最高领奖台。'];if(s.trophy>=2)return ['国际巨星','多次大师赛夺冠，留下耀眼的职业履历。'];if(s.trophy)return ['大师赛冠军','你将国际大师赛冠军收入生涯荣誉。'];if(s.gcChamp)return ['改变者冠军','你在 Game Changers 独立赛道捧起冠军奖杯。'];if(s.mvp)return ['赛区明星','个人能力和团队贡献受到赛事认可。'];if(s.leaderboards.length)return ['排位传奇','你在模拟排位榜留下了令人难忘的第一名。'];if(s.peak===3)return ['VCT 职业老将','你在最高级别赛事留下属于自己的故事。'];if(s.peak===2)return ['挑战者追梦人','你曾驰骋次级联赛，也收获成长与经验。'];if(s.streamer)return ['人气主播','你在直播和排位中建立了属于自己的电竞事业。'];if(s.peak===1)return ['青训潜力股','你曾离职业赛场很近，形成了属于自己的风格。'];return ['自由竞技玩家','职业赛场并非唯一答案，你留下了与队友共同成长的回忆。']}
+const careerSuccess=s=>!s.branch?.failed&&(s.peak===3||s.gcChamp>0||s.champ>0);
+function getEnding(s){if(s.branch?.ending)return s.branch.ending;if(s.termination==='逝世')return ['未竟的生涯','虚构角色因突发疾病离世，已取得的荣誉与经历仍然被记录。'];if(s.termination)return ['提前谢幕','在尊重健康和生活的前提下结束职业阶段，过往的努力和荣誉仍然属于这段人生。'];if(s.champ>=2)return ['传奇王朝','不止一次赢得年度最高荣誉，属于你的电竞时代。'];if(s.champ)return ['世界冠军','你站上 Champions 的最高领奖台。'];if(s.trophy>=2)return ['国际巨星','多次大师赛夺冠，留下耀眼的职业履历。'];if(s.trophy)return ['大师赛冠军','你将国际大师赛冠军收入生涯荣誉。'];if(s.gcChamp)return ['改变者冠军','你在 Game Changers 独立赛道捧起冠军奖杯。'];if(s.mvp)return ['赛区明星','个人能力和团队贡献受到赛事认可。'];if(s.leaderboards.length)return ['排位传奇','你在模拟排位榜留下了令人难忘的第一名。'];if(s.peak===3)return ['VCT 职业老将','你在最高级别赛事留下属于自己的故事。'];if(s.peak===2)return ['挑战者追梦人','你曾驰骋次级联赛，也收获成长与经验。'];if(s.streamer)return ['人气主播','你在直播和排位中建立了属于自己的电竞事业。'];if(s.peak===1)return ['青训潜力股','你曾离职业赛场很近，形成了属于自己的风格。'];return ['自由竞技玩家','职业赛场并非唯一答案，你留下了与队友共同成长的回忆。']}
 
+// V9: a branching career. Existing tournament/rank simulation remains the underlying model.
+ACH.push(...[
+ ['myRoad','自己的道路','亲自完成十次生涯选择'],
+ ['creatorToPro','从主播到职业','先经营内容，再正式签约 VCT'],
+ ['integrity','竞技初心','面对不合规的邀约，维护比赛公平'],
+ ['secondChance','重新出发','在职业挫折后重新选择发展道路']
+].map(([id,name,desc])=>({id,name,desc})));
+const branchPathNames={explore:'探索兴趣',study:'学业与业余',creator:'内容创作者',pro:'职业之路'};
+function branchEnd(s,reason,desc,failed=true){
+ s.branch.failed=failed;s.branch.ending=[reason,desc];s.termination=reason;s.done=true;s.branch.decision=null;s.offer=null;
+ unlocked(s,'start');event(s,reason,desc,failed?'bad':'major');
+}
+function branchCard(s,id,title,desc,options){
+ if(s.branch.seen.includes(id)||s.done)return false;
+ s.branch.seen.push(id);s.branch.decision={id,title,desc,options};return true;
+}
+function branchApply(s,e){effects(s,e);statChecks(s);}
+function branchCreator(s){
+ s.branch.path='creator';s.branch.content=true;s.focus='balanced';s.fame+=5;
+ if(s.age>=18&&!s.streamer){s.streamer=true;unlocked(s,'streamer');event(s,'开始内容创作','你决定通过公开复盘与社区交流逐渐建立自己的知名度。','major')}
+}
+function branchTrial(s,cost){
+ if(s.stats.fund<cost){branchEnd(s,'资金不足 · 职业之旅结束','所选虚构试训计划需要 '+money(cost)+'，现有预算不足，计划取消，本局结束。');return}
+ effects(s,{fund:-cost});s.branch.path='pro';s.branch.prep=Math.min(2,s.branch.prep+.65);s.branch.cooldown=0;s.trialBoost=Math.min(3,s.trialBoost+.6);s.focus='mechanics';
+ event(s,'职业计划确认','你从可负担的预算中安排虚构试训，并开始为战队考察做准备。','good')
+}
+function chooseDecision(s,index){
+ let d=s.branch?.decision,o=d?.options[index];if(!o||s.done)return false;
+ let before={...s.stats};s.branch.decision=null;s.branch.choices.push({year:s.year,age:s.age,title:d.title,choice:o[0]});s.branch.last={title:o[0],desc:o[1],tick:s.branch.tick};
+ event(s,'你的选择 · '+o[0],d.title+'：'+o[1],'decision');let logIndex=s.log.length-1;
+ o[2]();if(s.branch.choices.length>=10)unlocked(s,'myRoad');
+ if(!s.done){updateRank(s);statChecks(s)}
+ let delta=deltaText(before,s.stats);if(delta)s.log[logIndex].delta=delta;
+ s.branch.last.delta=delta;
+ return true;
+}
+function branchRouteCard(s,id,title,desc){
+ let cost=2.5,affordable=s.stats.fund>=cost,cheap=s.stats.fund>=.5;
+ return branchCard(s,id,title,desc,[
+ ['申请职业试训',affordable?'预算 −¥2,500 · 打开职业签约路线':'⚠ 预算不足，选择此计划会结束本局',()=>branchTrial(s,cost)],
+ ['先加入本地社区队',cheap?'预算 −¥500 · 积累试训经验':'无需大额开销 · 先通过免费活动积累经验',()=>{if(cheap)branchTrial(s,.5);else{s.branch.path='pro';s.focus='balanced';s.branch.prep+=.1;s.trialBoost+=.15;s.branch.cooldown=s.year+1}}],
+ ['先发展内容与直播','积累知名度和虚拟收入 · 暂缓职业试训',()=>branchCreator(s)],
+ ['学业与生活优先','维持业余赛事 · 成年后增加收入及思维',()=>{s.branch.path='study';s.branch.youth=false;s.focus='tactical';branchApply(s,{mind:.65});}]
+ ]);
+}
+function branchSchedule(s,first=false){
+ if(!s.branch||s.done||s.offer||s.branch.decision)return;
+ let b=s.branch,a=s.age,p=s.phase,q=rating(s);
+ if(first){
+ let good=q+rand(-2,3)>=5.5;
+ branchCard(s,'first',good?'发现你的游戏天赋':'第一次接触竞技游戏',good?'同学发现你对游戏的理解和反应十分亮眼。你想怎样发展这份兴趣？':'刚开始打排位，你经常跟不上队友。不过你对竞争与团队合作产生了兴趣。',
+ [['课余练习个人技术','偏重游戏天赋和反应 · 保持正常学习',()=>{s.focus='mechanics';branchApply(s,{talent:.7,reaction:.6})}],
+  ['研究比赛和战术','偏重游戏思维 · 从复盘中学习',()=>{s.focus='tactical';branchApply(s,{mind:1,team:.3})}],
+  ['和同学一起玩','偏重团队合作 · 在社区赛中积累经验',()=>{s.focus='teamwork';branchApply(s,{team:1.1,mind:.3})}]]);
+ return;
+ }
+ if(a===15&&branchCard(s,'school','老师发现了你的特长','老师建议你在正常学习之外，找到最适合自己的发展方向。',[
+ ['参加适龄校园与社区比赛','提升协作 · 为青训做准备',()=>{b.youth=true;s.trialBoost+=.45;s.focus='teamwork';branchApply(s,{team:.65,mind:.25})}],
+ ['专注学业与战术研究','提升思维 · 暂时减少正式赛事',()=>{b.youth=false;s.focus='tactical';branchApply(s,{mind:1.1,fund:.4})}],
+ ['保持均衡发展','稳定积累 · 保留所有后续选择',()=>{b.youth=true;s.focus='balanced';branchApply(s,{talent:.3,mind:.3,team:.3})}]
+ ]))return;
+ if(a===16&&branchCard(s,'equipment','设备与训练预算','你有一笔有限的模拟预算。设备、学习资料和储蓄如何安排？',[
+ ['维护现有设备','预算 −¥500 · 反应训练更稳定',()=>{if(s.stats.fund>=.5){branchApply(s,{fund:-.5,reaction:.65})}else{event(s,'预算不足','你继续使用现有设备，通过合理的训练安排提高稳定性。','bad');branchApply(s,{mind:.25})}}],
+ ['保存资金','保留未来试训与出行所需储蓄',()=>branchApply(s,{fund:.8,mind:.15})],
+ ['和队友共同复盘','成本较低 · 提升团队与思维',()=>{s.focus='teamwork';branchApply(s,{team:.6,mind:.45})}]
+ ]))return;
+ if(a===17&&branchRouteCard(s,'first-route','未来的发展方向','即将成年，你需要规划下一步。职业试训要考虑资金，内容创作则需要时间积累。'))return;
+ if(a<18)return;
+ if(p===0&&s.log.slice(-14).some(e=>e.year===s.year&&e.title==='赛季计划被打乱')&&!b.seen.includes('health')&&branchCard(s,'health','健康与职业的抉择','突发身体不适打乱了赛季安排。你需要听从专业建议，为健康和生涯作出安排。',[
+ ['接受休整计划','短期减少参赛 · 保护长期状态',()=>{s.injury=1;branchApply(s,{mind:.35});event(s,'休整与恢复','你与教练根据专业建议安排休整，恢复后再评估归队。','good')}],
+ ['联系教练和医疗支持','调整训练与分工 · 改善团队信任',()=>{branchApply(s,{team:.7,mind:.2});event(s,'队伍提供支持','队伍配合专业建议调整了你的训练安排。','good')}],
+ ['结束职业阶段，照顾好自己','保留既有荣誉 · 提前结算',()=>branchEnd(s,'健康优先 · 提前退役','你根据自己的健康需要结束职业阶段，过往的努力仍属于这段人生。',false)]
+ ]))return;
+ // A meaningful response to a crisis replaces repetitive low-impact choices.
+ if(s.crisis&&!b.seen.includes('crisis')&&branchCard(s,'crisis','赛场失误引发信任危机','关键比赛的意外让教练重新评估首发阵容。你的下一步会影响队内关系。',[
+ ['主动沟通并承担责任','团队合作提升 · 降低离队风险',()=>{s.crisis=0;unlocked(s,'abyssReturn');branchApply(s,{team:1.25,mind:.5});event(s,'重获信任','队伍接受了你的反思和后续改进计划。','major')}],
+ ['暂时休整，调整状态','短期状态下滑 · 获得复出机会',()=>{s.crisis=0;s.injury=1;branchApply(s,{team:.35,mind:.6});unlocked(s,'secondChance')}],
+ ['寻找新的发展机会','离开现队 · 回到挑战者赛或社区',()=>{s.crisis=0;s.tier=Math.min(s.tier,2);s.teamName=choose(CL_NAMES)+' Challengers';s.teammates=[];b.path='pro';branchApply(s,{fund:-.8,team:-.4});s.season=makeSeason(s);rememberTeam(s);unlocked(s,'secondChance')}]
+ ]))return;
+ // Adult content/education routes can convert to professional play later.
+ if(p===5&&s.tier!==3&&[19,22,25].includes(a)&&(b.path!=='pro'||(a===22&&s.stats.fund>=.15))&&branchRouteCard(s,'route-'+a,'有人注意到了你的表现',b.path==='creator'?'你的公开复盘获得了关注，社区教练愿意考察你。要尝试职业路线吗？':b.path==='pro'?'暂时没有取得 VCT 签约，你可以继续试训，也可以重新考虑其他发展路线。':'你在业余比赛中积累了经验，出现了新的试训或创作机会。'))return;
+ if(p===5&&s.tier!==3&&b.path==='pro'&&s.stats.fund<.15&&a>=19&&!b.budgetPlan&&branchCard(s,'money-'+a,'试训资金出现困难','模拟预算不足，继续参加高成本试训可能让职业计划无法维持。',[
+ ['坚持原来的高成本计划','⚠ 预算不足 · 职业之旅提前结束',()=>branchEnd(s,'资金链中断','你无法承担原定模拟试训的必要费用，职业计划被迫结束。')],
+ ['暂停试训，先积累收入','转向成年内容创作 · 未来还能重返试训',()=>branchCreator(s)],
+ ['改为免费本地比赛','降低开支 · 试训延后一年',()=>{b.cooldown=s.year+2;b.path='pro';b.budgetPlan=true;s.focus='balanced';branchApply(s,{fund:.55});unlocked(s,'secondChance')}]
+ ]))return;
+ if(p===5&&s.tier>=2&&a>=19&&!b.seen.includes('integrity')&&Math.random()<.065&&branchCard(s,'integrity','一份可疑的合作邀约','有人邀请你参与违反赛事公平原则的合作。你必须决定怎样处理；任何违规都可能导致取消资格。',[
+ ['拒绝并告知赛事方','保护赛事公平 · 保留职业资格',()=>{unlocked(s,'integrity');branchApply(s,{team:.6,mind:.25});event(s,'守住竞技初心','赛事方确认你拒绝了不合规合作。','good')}],
+ ['暂停合作，请教练核实','暂停部分赛事安排 · 等待调查结果',()=>{s.injury=1;unlocked(s,'integrity');event(s,'合作风险解除','核实后发现邀约不合规，你未参与并顺利回归。','good')}],
+ ['不顾规则继续合作','高风险违规 · 可能失去参赛资格',()=>{if(Math.random()<.82){branchEnd(s,'违规取消资格','赛事诚信调查确认了违规行为，主办方取消虚构角色的参赛资格，本局职业之旅结束。')}else{event(s,'合作及时被叫停','合作尚未实施便被工作人员叫停；你收到警告并失去队伍信任。','bad');branchApply(s,{fund:-1.2,team:-1.8});s.injury=1}}]
+ ]))return;
+ if(p===4&&s.season?.champSeed&&branchCard(s,'champ-plan-'+a,'全球冠军赛 · 赛前决定','你获得了全球冠军赛资格。最后的备赛方向会影响这次赛事表现。',[
+ ['围绕强项安排训练','发挥个人技术 · 取决于天赋和反应',()=>{s.focus='mechanics';let edge=(s.stats.talent+s.stats.reaction)/2-q;s.season.form+=clamp(edge*.31+.08,-.55,.8)}],
+ ['分析对手与版本','发挥游戏思维 · 擅长战术的选手更有优势',()=>{s.focus='tactical';s.season.form+=clamp((s.stats.mind-q)*.29+.08,-.55,.8)}],
+ ['建立稳定的团队协作','发挥团队合作 · 降低磨合风险',()=>{s.focus='teamwork';s.season.form+=clamp((s.stats.team-q)*.29+.2,-.35,.8)}]
+ ]))return;
+ if(p===5&&a<28&&[18,20,21,23,24,26,27].includes(a)){
+  if(b.path==='creator'&&s.tier<3&&branchCard(s,'creator-'+a,'内容事业迎来新机会','你的观众正在增加。接下来想用哪一种方式发展？',[
+   ['制作比赛复盘','提高思维和知名度 · 为未来试训积累实力',()=>{s.focus='tactical';s.fame+=4;branchApply(s,{mind:.55,fund:.5})}],
+   ['与其他创作者合作','增加团队合作和模拟收入',()=>{s.focus='teamwork';s.fame+=3;branchApply(s,{team:.55,fund:1})}],
+   ['把时间留给基本功','提升天赋与反应 · 减少内容更新',()=>{s.focus='mechanics';branchApply(s,{talent:.5,reaction:.5})}]
+  ]))return;
+  if(branchCard(s,'plan-'+a,s.tier===3?'下一赛季训练计划':'选择下一阶段的发展重点',s.tier===3?'教练想知道你下一年的训练侧重。不同选择将改变成长方向。':'你需要在有限的时间与预算中作出取舍。',[
+   ['个人技术','下一阶段侧重天赋、反应',()=>{s.focus='mechanics';branchApply(s,{talent:.25,reaction:.25})}],
+   ['战术研究','下一阶段侧重游戏思维',()=>{s.focus='tactical';branchApply(s,{mind:.55})}],
+   ['团队训练','下一阶段侧重团队配合',()=>{s.focus='teamwork';branchApply(s,{team:.55})}],
+   ['稳定安排与储蓄','均衡成长 · 增加虚拟资金',()=>{s.focus='balanced';branchApply(s,{fund:.8})}]
+  ]))return;
+ }
+ if(p===0&&s.tier===3&&s.stats.team<10&&a>=21&&!b.seen.includes('roster')&&branchCard(s,'roster','战队正在考虑调整阵容','你的队内配合低于教练预期，首发位置面临风险。',[
+ ['与队友复盘并协调分工','大幅改善协作 · 获得留队考察',()=>{s.focus='teamwork';branchApply(s,{team:1.4});unlocked(s,'secondChance')}],
+ ['接受替补安排，争取复出','离开首发 · 回到挑战者赛积累表现',()=>{s.tier=2;s.teamName=choose(CL_NAMES)+' Challengers';s.teammates=[];b.path='pro';s.season=makeSeason(s);rememberTeam(s);s.focus='balanced'}],
+ ['结束职业阶段','保留既有荣誉 · 提前结算',()=>branchEnd(s,'主动退役','你决定结束当前职业阶段，保留此前的成绩。',false)]
+ ]))return;
+}
+function advance(s){
+ if(s.done||s.offer||s.branch?.decision)return;
+ if(s.branch&&s.branch.tick===0){s.branch.tick++;branchSchedule(s,true);return}
+ if(s.branch)s.branch.tick++;
+ simulateStep(s);
+ if(s.branch&&!s.done)branchSchedule(s);
+}
 </script><script>
 'use strict';
 const $=s=>document.querySelector(s);
 const storeKey='vct-career-record-v3';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function loadRecords(){try{let p=JSON.parse(localStorage.getItem(storeKey)||'null');if(p)return p;let old=JSON.parse(localStorage.getItem('vct-career-record-v2')||localStorage.getItem('vct-career-record-v1')||'null');if(old)return {ach:old.ach.filter(id=>ACH.some(a=>a.id===id)),runs:old.runs||0,bestPro:null,bestVct:null};}catch{}return {ach:[],runs:0,bestPro:null,bestVct:null}}
+let expandedHistory=false,expandedProfile=false;
 let record=loadRecords(),drawn=[],selected=[],alloc=[0,0,0,0,0],stage='talent',state=null,timer=null,region='CN',route='open',speed=420,playerName='',playerId='',gender='male',rerolls=0,boxReveal=null,logFilter='all';
 const talents=()=>selected.map(id=>T.find(t=>t.id===id));
 const identity=()=>'<div class="identity"><h3>创建选手</h3><div class="identity-grid"><label>选手姓名<input id="playerName" maxlength="24" value="'+esc(playerName)+'"></label><label>游戏 ID<input id="playerId" maxlength="20" value="'+esc(playerId)+'"></label><div><label>角色性别</label><div class="gender"><button class="secondary '+(gender==='male'?'active':'')+'" data-gender="male">男</button><button class="secondary '+(gender==='female'?'active':'')+'" data-gender="female">女</button></div></div></div></div>';
@@ -631,7 +822,7 @@ function renderAlloc(){
 stage='alloc';let budget=initialBudget(talents()),rem=budget-alloc.reduce((a,b)=>a+b,0);$('#screen').innerHTML=steps(1)+'<div class="sectionhead"><div><h2>分配初始属性</h2><p>基础 20 点'+(budget===20?'': ' · 天赋 '+(budget>20?'+':'')+(budget-20))+' · 单项最多分配 8 点。</p></div></div>'+(boxReveal?'<div class="box-reveal '+boxReveal.rarity+'"><b>命运盲盒 · 已开启</b><span>获得 '+boxReveal.name+'（'+RARITY[boxReveal.rarity]+'）</span></div>':'')+'<div class="selectedlist">'+selected.map(id=>{let t=T.find(t=>t.id===id);return '<span class="chip '+t.rarity+'">'+t.name+'</span>'}).join('')+'</div><div class="points"><div class="left"><b>剩余属性点</b></div><div class="right"><strong>'+rem+'</strong><small> / '+budget+'</small></div></div><div class="stats-list">'+KEYS.map((k,i)=>'<div class="alloc"><div><h3>'+LABELS[i]+'</h3><div class="allocmeter">'+Array.from({length:8},(_,j)=>'<span class="'+(j<alloc[i]?'fill':'')+'"></span>').join('')+'</div></div><div class="counter"><button data-stat="'+i+'" data-change="-1" aria-label="减少'+LABELS[i]+'" '+(!alloc[i]?'disabled':'')+'>−</button><span>'+alloc[i]+'</span><button data-stat="'+i+'" data-change="1" aria-label="增加'+LABELS[i]+'" '+(rem===0||alloc[i]>=8?'disabled':'')+'>+</button></div></div>').join('')+'</div><div class="settings"><div><label for="region">出身赛区</label><select id="region">'+Object.entries(REGIONS).map(([k,v])=>'<option value="'+k+'" '+(region===k?'selected':'')+'>'+v.name+'</option>').join('')+'</select></div><div><label for="route">初始赛道</label><select id="route"><option value="open" '+(route==='open'?'selected':'')+'>开放赛道</option><option value="gc" '+(route==='gc'?'selected':'')+'>Game Changers 改变者赛</option></select></div></div><div class="actions"><button class="secondary" id="back">返回</button><button class="secondary" id="random">随机分配</button><button class="primary" id="start" '+(rem?'disabled':'')+'>开启生涯</button></div>';
 document.querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.stat),d=Number(b.dataset.change);if(d===1&&rem>0&&alloc[i]<8||d===-1&&alloc[i]>0)alloc[i]+=d;renderAlloc()});
 $('#region').onchange=e=>region=e.target.value;$('#route').onchange=e=>route=e.target.value;
-$('#back').onclick=renderTalent;$('#random').onclick=()=>{alloc=randomAlloc(budget);renderAlloc()};$('#start').onclick=()=>{state=init(talents(),alloc,region,route,{name:playerName.trim(),id:playerId.trim(),gender});updateRecords();renderCareer();window.scrollTo({top:0})}}
+$('#back').onclick=renderTalent;$('#random').onclick=()=>{alloc=randomAlloc(budget);renderAlloc()};$('#start').onclick=()=>{state=init(talents(),alloc,region,route,{name:playerName.trim(),id:playerId.trim(),gender,interactive:true});expandedHistory=false;expandedProfile=false;updateRecords();renderCareer();startAuto();window.scrollTo({top:0})}}
 const eventStyle=e=>e.type==='champion'||e.title.includes('Champions 全球冠军赛 · 冠军')?'champion':e.type==='masters'||/大师赛.*· 冠军/.test(e.title)?'masters':e.type;
 function eventHTML(e){let cls=eventStyle(e);return '<article class="event '+esc(cls||'')+'"><div class="event-age"><span>'+esc(e.month||'本年')+'</span></div><div><strong>'+esc(e.title)+'</strong>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+(e.delta?'<p class="delta">'+esc(e.delta)+'</p>':'')+'</div></article>'}
 function timelineHTML(log,filter='all'){let events=filter==='important'?log.filter(e=>['major','champion','masters','hidden','bad'].includes(eventStyle(e))):log;let prev=null;return events.map(e=>{let head=e.year!==prev?'<div class="timeline-year"><b>'+e.year+'</b><span>'+e.age+' 岁</span></div>':'';prev=e.year;return head+eventHTML(e)}).join('')||'<p class="hint">暂无重要事件</p>'}
@@ -647,19 +838,39 @@ function seasonStanding(){if(!state.season||state.tier!==3||!state.season.region
 const CLUB_COLORS={EDG:'#e4eaff',BLG:'#59c8ff',JDG:'#fa686d',TE:'#52c4fa',FPX:'#ff7277',TYL:'#ef5060',AG:'#fe776d',NOVA:'#bf97ff',TEC:'#9de7ef',XLG:'#f0dcac',DRG:'#63e6b2',WOL:'#f6ce55',WBG:'#ff818a',PRX:'#fc83c8',GEN:'#f6ce69',T1:'#f26378',DRX:'#88a5ff',RRQ:'#ffca65',TS:'#e1e4f2',ZETA:'#c4edff',DFM:'#7b9cf2',GE:'#fd8ba1',NS:'#fc6970',FS:'#fdab5f',VIT:'#ebed68',FNC:'#ff9b46',TL:'#a9b9ff',TH:'#e7d9ba',NAVI:'#f8eb55',KC:'#65b4ff',FUT:'#f18482',BBL:'#e8bc7a',GX:'#82eaff',M8:'#6cf3b2',LEV:'#77b9ed',SEN:'#fd6d72',G2:'#e3e5eb',NRG:'#eaebf3',LOUD:'#a6ef61','100T':'#ff7780',C9:'#72ceff',MIBR:'#a6afc3',EG:'#a5c7ff',KRU:'#ffa0d6',FUR:'#e5e5ed',NV:'#64adff'};
 function clubInfo(club){let code=teamCode(club).split(' · ')[0];let h=[...code].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7);return {code:/^[A-Za-z0-9]+$/.test(code)?code:code.slice(0,3),color:CLUB_COLORS[code]||'hsl('+(h%360)+' 73% 72%)',shape:h%4}}
 function clubBadge(club,extra=''){let c=clubInfo(club);return '<span class="club-emblem shape-'+c.shape+' '+extra+'" style="--club-color:'+c.color+'"><i></i><b>'+esc(c.code)+'</b></span>'}
-function offerPanel(){if(!state.offer)return '';let o=state.offer;return '<section class="offer-panel"><h2>'+(o.type==='sign'?'你收到了 VCT 职业邀约！':'选择下一站战队')+'</h2><p class="sub">'+(state.stats.fund<12?'资金不足 · 仅本国战队':'可签约本国或海外战队')+'</p><div class="offer-grid">'+o.options.map((x,i)=>'<button data-offer="'+i+'" class="offer-card">'+clubBadge(x.club)+'<b>'+esc(teamDisplay(x.club))+'</b><small>'+REGIONS[x.region].name+' · '+x.country+'</small><span class="offer-roster">'+(ROSTERS[teamCode(x.club)]||['虚构青训阵容']).slice(0,4).join(' · ')+'</span><em>签约</em></button>').join('')+'</div>'+(o.type==='transfer'?'<button id="stay" class="secondary">留在 '+esc(teamDisplay(state.teamName))+'</button>':'')+'</section>'}
+function offerPanel(){if(!state.offer)return '';let o=state.offer;return '<section class="offer-panel"><h2>'+(o.type==='sign'?'你收到了 VCT 职业邀约！':'选择下一站战队')+'</h2><p class="sub">'+(state.stats.fund<12?'资金不足 · 仅本国战队':'可签约本国或海外战队')+'</p><div class="offer-grid">'+o.options.map((x,i)=>'<button data-offer="'+i+'" class="offer-card">'+clubBadge(x.club)+'<b>'+esc(teamDisplay(x.club))+'</b><small>'+REGIONS[x.region].name+' · '+x.country+'</small><span class="offer-roster">'+(ROSTERS[teamCode(x.club)]||['虚构青训阵容']).slice(0,4).join(' · ')+'</span><em>签约</em></button>').join('')+'</div>'+(o.type==='transfer'?'<button id="stay" class="secondary">留在 '+esc(teamDisplay(state.teamName))+'</button>':state.branch?'<button id="stay" class="secondary">暂不签约</button>':'')+'</section>'}
 function poolHTML(s){let pool=heroPool(s);return pool.length?'<div class="hero-pool">'+strongRoles(s).map(r=>'<div><b>'+r+'</b><div class="poolchips">'+pool.filter(h=>h.role===r).map(h=>'<span class="poolchip">'+h.name+'</span>').join('')+'</div></div>').join('')+'</div>':'<p class="hint">尚未发现擅长的英雄。</p>'}
-function renderCareer(scroll=true){
-stage='career';if(state.offer&&timer){clearInterval(timer);timer=null}let sc=state.season;$('#screen').innerHTML=steps(2)+'<div class="career-head"><div><p class="career-year">'+state.year+' 年</p><h1>职业生涯</h1><p class="sub">'+esc(state.id)+' · '+status()+' · '+teamDisplay(state.teamName)+'</p></div><div class="age">'+state.age+'<small>岁</small></div></div>'+strip()+calendar()+offerPanel()+'<div class="career-layout"><div><div class="timeline-panel"><div class="panelhead"><h3>生涯时间线</h3><div class="timeline-filter"><button id="filterAll" class="'+(logFilter==='all'?'active':'')+'">全部</button><button id="filterImportant" class="'+(logFilter==='important'?'active':'')+'">重要</button></div></div><div class="timeline" id="timeline">'+timelineHTML(state.log,logFilter)+'</div></div><div class="actions career-actions"><button class="secondary" id="auto" '+(state.offer?'disabled':'')+'>'+(timer?'暂停自动':'开启自动')+'</button><button class="secondary" id="year" '+(timer||state.offer?'disabled':'')+'>下一年</button><button class="primary" id="nextPhase" '+(timer||state.offer?'disabled':'')+'>'+(state.age<18?'继续人生':'下一阶段')+'</button></div><div class="speedrow"><label for="speed">自动速度</label><select id="speed"><option value="800" '+(speed===800?'selected':'')+'>慢速</option><option value="420" '+(speed===420?'selected':'')+'>正常</option><option value="120" '+(speed===120?'selected':'')+'>快速</option></select></div></div><aside class="sidebar"><div class="statuspanel"><h3>选手档案</h3><span class="sub" style="font-size:12px">当前排位</span><div class="rank">'+esc(rankLabel(state))+'</div><div class="statusrow"><span>赛区</span><b>'+REGIONS[state.region].name+'</b></div><div class="statusrow"><span>战队</span><b>'+teamDisplay(state.teamName)+'</b></div><div class="statusrow"><span>本命英雄</span><b>'+(state.main?cnAgent(state.main):'未发现')+'</b></div><div class="statusrow"><span>最高段位</span><b>'+esc(peakRankLabel(state))+'</b></div><div class="statusrow"><span>专属武器</span><b>'+esc(state.weapon||'待发现')+'</b></div>'+(state.skin?'<div class="statusrow"><span>专属皮肤</span><b>'+esc(state.skin)+'</b></div>':'')+'<div class="statusrow"><span>位置</span><b>'+(strongRoles(state).join(' / ')||'未确定')+'</b></div>'+(state.roleProfile?'<div class="statusrow"><span>不擅长位置</span><b>'+CORE_ROLES.filter(r=>!state.roleProfile.includes(r)).join(' / ')+'</b></div>':'')+'<div class="statusrow"><span>所在国家</span><b>'+state.country+'</b></div><div class="statusrow"><span>人气</span><b>'+audienceLevel(state)+(state.streamer?' · 主播':'')+'</b></div>'+(state.leaderboards.length?'<div class="statusrow"><span>排位荣誉</span><b>'+esc(state.leaderboards.join(' / '))+'</b></div>':'')+'<div class="statusrow"><span>VCT 赛季</span><b>'+state.proYears+'</b></div><div class="statusrow"><span>全球冠军</span><b class="champnum">'+state.champ+'</b></div><div class="statusrow"><span>大师赛冠军</span><b>'+state.trophy+'</b></div><div class="statusrow"><span>改变者冠军</span><b>'+state.gcChamp+'</b></div>'+(sc&&state.tier===3?'<div class="statusrow"><span>本赛季积分</span><b>'+ (sc.points[teamCode(state.teamName)]||0)+'</b></div>':'')+'</div><div class="statuspanel"><h3>擅长英雄</h3>'+poolHTML(state)+'</div>'+(state.teammates.length?'<div class="statuspanel"><h3>当前队友</h3><div class="poolchips">'+state.teammates.map(n=>'<span class="poolchip">'+esc(n)+'</span>').join('')+'</div></div>':'')+'<div class="statuspanel"><h3>训练侧重</h3><div class="focusgrid">'+FOCUS.map(f=>'<button class="focus '+(state.focus===f[0]?'active':'')+'" data-focus="'+f[0]+'" aria-pressed="'+(state.focus===f[0])+'">'+f[1]+'<small>'+f[2]+'</small></button>').join('')+'</div></div>'+seasonStanding()+'</aside></div>';
-if(scroll){let el=$('#timeline');el.scrollTop=el.scrollHeight}$('#filterAll').onclick=()=>{logFilter='all';renderCareer()};$('#filterImportant').onclick=()=>{logFilter='important';renderCareer()};
-document.querySelectorAll('[data-offer]').forEach(b=>b.onclick=()=>{let o=state.offer.options[Number(b.dataset.offer)];chooseOffer(state,o.club);step(false)});if($('#stay'))$('#stay').onclick=()=>{chooseOffer(state,'stay');step(false)};$('#nextPhase').onclick=()=>step(false);$('#year').onclick=()=>step(true);
-$('#auto').onclick=()=>{if(timer){clearInterval(timer);timer=null;renderCareer()}else{timer=setInterval(()=>step(false),speed);renderCareer()}};
-$('#speed').onchange=e=>{speed=Number(e.target.value);if(timer){clearInterval(timer);timer=setInterval(()=>step(false),speed)}renderCareer()};
-document.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{state.focus=b.dataset.focus;renderCareer()});
+function choicePanel(){
+let d=state.branch?.decision;if(!d)return '';
+return '<section class="decision-panel" aria-label="重要生涯选择"><div class="decision-kicker"><span>◆ 重要选择</span><span>'+state.year+' · '+state.age+' 岁</span></div><h2>'+esc(d.title)+'</h2><p class="decision-desc">'+esc(d.desc)+'</p><div class="decision-options">'+d.options.map((o,i)=>'<button class="decision-option '+(o[1].startsWith('⚠')?'risky':'')+'" data-choice="'+i+'"><span class="choice-letter">'+String.fromCharCode(65+i)+'</span><span class="choice-content"><b>'+esc(o[0])+'</b><small>'+esc(o[1])+'</small></span><span class="choice-arrow">›</span></button>').join('')+'</div></section>';
 }
-function step(year=false){
-if(!state||state.done||state.offer)return;let target=state.year;advance(state);if(year){for(let i=0;i<8&&!state.done&&!state.offer&&state.year===target;i++)advance(state)}updateRecords();
-if(state.done){clearInterval(timer);timer=null;record.runs++;let r=careerRankings(state);if(r.pro!==null)record.bestPro=Math.min(record.bestPro??Infinity,r.pro);if(r.vct!==null)record.bestVct=Math.min(record.bestVct??Infinity,r.vct);persist();renderSummary()}else renderCareer()
+function compactStats(){return '<div class="compact-stats">'+KEYS.map((k,i)=>'<div><span>'+LABELS[i]+'</span><strong>'+score(state.stats[k])+'</strong></div>').join('')+'</div>'}
+function careerProfile(){
+return '<div class="profile-details"><div class="statusrow"><span>赛区</span><b>'+REGIONS[state.region].name+'</b></div><div class="statusrow"><span>战队</span><b>'+esc(teamDisplay(state.teamName))+'</b></div><div class="statusrow"><span>最高段位</span><b>'+esc(peakRankLabel(state))+'</b></div><div class="statusrow"><span>专属武器 / 皮肤</span><b>'+esc([state.weapon,state.skin].filter(Boolean).join(' · ')||'待发现')+'</b></div><div class="statusrow"><span>不擅长位置</span><b>'+esc(CORE_ROLES.filter(r=>!state.roleProfile?.includes(r)).join(' / '))+'</b></div><div class="statusrow"><span>人气</span><b>'+audienceLevel(state)+'</b></div><div class="statusrow"><span>当前训练</span><b>'+FOCUS.find(f=>f[0]===state.focus)[1]+'</b></div>'+poolHTML(state)+(state.teammates.length?'<div class="poolchips">'+state.teammates.map(n=>'<span class="poolchip">'+esc(n)+'</span>').join('')+'</div>':'')+(state.age>=18&&state.season?calendar():'')+seasonStanding()+'</div>';
+}
+function renderCareer(scroll=true){
+stage='career';let pending=!!(state.offer||state.branch?.decision);if(pending&&timer){clearInterval(timer);timer=null}
+let b=state.branch,prev=b?.last,events=state.log.slice(-3).reverse(),high=state.log.slice(-9).reverse().find(e=>e.type==='champion'||e.type==='masters'||e.type==='hidden');
+if(high&&!events.includes(high))events.unshift(high);
+$('#screen').innerHTML='<div class="journey-head"><div><div class="journey-year">'+state.year+' <span>· '+state.age+' 岁</span></div><h1>'+esc(state.id)+'</h1><p>'+status()+' · '+esc(teamDisplay(state.teamName))+'</p></div><div class="journey-state '+(pending?'waiting':'')+'"><span></span>'+(pending?'等待你的决定':'生涯自动推进')+'</div></div><div class="journey-progress"><i style="width:'+clamp((state.age-12+(state.age>=18?Math.max(0,state.phase)/6:0))/16*100,0,100)+'%"></i></div><div class="journey-overview"><div><span>当前排位</span><b>'+esc(rankLabel(state))+'</b></div><div><span>模拟预算</span><b>'+money(state.stats.fund)+'</b></div><div><span>发展方向</span><b>'+esc(state.tier===3?'VCT 职业':branchPathNames[b?.path]||'职业生涯')+'</b></div></div>'+compactStats()+choicePanel()+offerPanel()+(prev&&b.tick-prev.tick<=3?'<div class="choice-feedback"><b>你的选择：'+esc(prev.title)+'</b><span>'+esc(prev.delta||prev.desc)+'</span></div>':'')+'<section class="live-story"><div class="live-story-head"><h2>最新剧情</h2><span>'+state.year+' · '+(state.age>=18&&state.phase>=0?PHASES[state.phase][0]:'成长阶段')+'</span></div>'+events.map(eventHTML).join('')+'</section><div class="career-trophies"><div><b>'+state.champ+'</b><span>全球冠军</span></div><div><b>'+state.trophy+'</b><span>大师赛冠军</span></div><div><b>'+state.gcChamp+'</b><span>改变者冠军</span></div><div><b>'+state.mvp+'</b><span>赛事 MVP</span></div></div><details class="journey-details" id="profileDetails" '+(expandedProfile?'open':'')+'><summary>选手档案与赛季进度</summary>'+careerProfile()+'</details><details class="journey-details" id="historyDetails" '+(expandedHistory?'open':'')+'><summary>完整生涯记录（'+state.log.length+'）</summary>'+(expandedHistory?'<div class="timeline" id="timeline">'+timelineHTML(state.log)+'</div>':'')+'</details>';
+let history=$('#historyDetails');history.ontoggle=()=>{expandedHistory=history.open;if(history.open&&!$('#timeline'))renderCareer(false)};
+let profile=$('#profileDetails');profile.ontoggle=()=>{expandedProfile=profile.open};
+if(expandedHistory&&scroll){let el=$('#timeline');if(el)el.scrollTop=el.scrollHeight}
+document.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{if(!chooseDecision(state,Number(btn.dataset.choice)))return;completeOrContinue();});
+document.querySelectorAll('[data-offer]').forEach(btn=>btn.onclick=()=>{let o=state.offer?.options[Number(btn.dataset.offer)];if(!o)return;chooseOffer(state,o.club);completeOrContinue();});
+if($('#stay'))$('#stay').onclick=()=>{if(!state.offer)return;chooseOffer(state,'stay');completeOrContinue()};
+}
+function startAuto(){
+if(!state||state.done||state.offer||state.branch?.decision||timer)return;
+timer=setInterval(()=>{if($('#dialog').open)return;step()},760);
+}
+function completeOrContinue(){
+updateRecords();
+if(state.done){clearInterval(timer);timer=null;record.runs++;let r=careerRankings(state);if(r.pro!==null)record.bestPro=Math.min(record.bestPro??Infinity,r.pro);if(r.vct!==null)record.bestVct=Math.min(record.bestVct??Infinity,r.vct);persist();renderSummary()}
+else{renderCareer();startAuto()}
+}
+function step(){
+if(!state||state.done)return;advance(state);completeOrContinue()
 }
 const rankText=n=>n===null?'未进入职业榜':'TOP '+n;
 const REGION_MEDALS={CN:{code:'VCT CN',name:'中国赛区',mark:'cn',color:'#fb4168'},PAC:{code:'VCT PACIFIC',name:'太平洋赛区',mark:'pac',color:'#27d6d1'},EMEA:{code:'VCT EMEA',name:'欧洲赛区',mark:'emea',color:'#d4f549'},AME:{code:'VCT AMERICAS',name:'美洲赛区',mark:'ame',color:'#ff8b43'}};
@@ -692,7 +903,7 @@ function badgeHTML(s){let badges=regionMedals(s);return badges.length?'<div clas
 function certificate(s){
 let r=careerRankings(s),h=honors(s),[ending]=getEnding(s),kind=certTheme(s),theme=THEMES[kind],clubs=s.teamHistory,skin=s.skin||'默认外观',lastClub=clubs.at(-1),accent=lastClub?clubInfo(lastClub.club).color:theme.color;
 let signature='<div class="cert-signature"><div><small>本命英雄</small><b>'+esc(s.main?cnAgent(s.main):'未确定')+'</b></div><div><small>专属武器</small><b>'+esc(s.weapon||'未确定')+'</b></div><div class="skin-card"><small>'+(s.skinAmbassador?'专属皮肤代言':'代表皮肤')+'</small><b>'+esc(s.skinAmbassador||skin)+'</b></div></div>';
-return '<section id="certificate" class="certificate cert-'+kind+'" style="--cert-color:'+theme.color+';--cert-light:'+theme.light+';--cert-bg:'+theme.bg+';--cert-deep:'+theme.deep+';--cert-accent:'+accent+'"><div class="cert-top"><div class="cert-brand"><div class="cert-mark">'+emblem()+'</div><div><b>我的职业之路</b><small>VALORANT · VCT</small></div></div><span>生涯荣誉证书</span></div><div class="cert-award"><i></i>'+awardSVG(kind)+'<i></i></div><div class="cert-class">'+theme.name+'</div><div class="career-verdict '+(careerSuccess(s)?'won':'lost')+'">'+(careerSuccess(s)?'生涯成功 · 职业目标达成':'未达成职业目标')+'</div><div class="cert-name"><h1>'+esc(s.id)+'</h1><h3>'+esc(s.name)+'</h3></div><div class="cert-title">'+esc(ending)+'</div><div class="cert-ranking"><div><small>世界职业选手</small><strong>'+rankText(careerSuccess(s)?r.pro:null)+'</strong></div><div><small>VCT 职业选手</small><strong>'+rankText(r.vct)+'</strong></div></div><div class="cert-peak"><small>最高排位</small><strong>'+esc(peakRankLabel(s))+'</strong><span>全球玩家前 '+r.pct+'%</span></div>'+badgeHTML(s)+(h.length?'<div class="cert-medals">'+h.map(([icon,name,n])=>'<div><span class="medal-ring">'+icon+'</span><b>'+esc(name)+(n>1?' ×'+n:'')+'</b></div>').join('')+'</div>':'')+signature+'<div class="cert-line"></div><div class="cert-columns"><div><h3>战队履历</h3>'+(clubs.length?clubs.map(t=>'<div class="cert-team v5-team">'+clubBadge(t.club,'mini')+'<div><b>'+esc(t.club)+'</b><small>'+esc(t.country)+'</small></div></div>').join(''):'<p>自由玩家</p>')+'</div><div><h3>英雄池</h3>'+poolHTML(s)+'</div></div>'+(s.formerTeammates.length?'<div class="cert-friends"><h3>曾并肩作战的队友</h3>'+esc(s.formerTeammates.join(' · '))+'</div>':'')+'<div class="cert-bottom"><span>我的职业之路</span><span>非官方 · 虚构成绩</span><b>'+theme.symbol+'</b></div></section>'
+return '<section id="certificate" class="certificate cert-'+kind+'" style="--cert-color:'+theme.color+';--cert-light:'+theme.light+';--cert-bg:'+theme.bg+';--cert-deep:'+theme.deep+';--cert-accent:'+accent+'"><div class="cert-top"><div class="cert-brand"><div class="cert-mark">'+emblem()+'</div><div><b>我的职业之路</b><small>VALORANT · VCT</small></div></div><span>生涯荣誉证书</span></div><div class="cert-award"><i></i>'+awardSVG(kind)+'<i></i></div><div class="cert-class">'+theme.name+'</div><div class="career-verdict '+(careerSuccess(s)?'won':'lost')+'">'+(careerSuccess(s)?'生涯成功 · 职业目标达成':'未达成职业目标')+'</div><div class="cert-name"><h1>'+esc(s.id)+'</h1><h3>'+esc(s.name)+'</h3></div><div class="cert-title">'+esc(ending)+'</div><div class="cert-ranking"><div><small>世界职业选手</small><strong>'+rankText(careerSuccess(s)?r.pro:null)+'</strong></div><div><small>VCT 职业选手</small><strong>'+rankText(r.vct)+'</strong></div></div><div class="cert-peak"><small>最高排位</small><strong>'+esc(peakRankLabel(s))+'</strong></div>'+badgeHTML(s)+(h.length?'<div class="cert-medals">'+h.map(([icon,name,n])=>'<div><span class="medal-ring">'+icon+'</span><b>'+esc(name)+(n>1?' ×'+n:'')+'</b></div>').join('')+'</div>':'')+signature+'<div class="cert-line"></div><div class="cert-columns"><div><h3>战队履历</h3>'+(clubs.length?clubs.map(t=>'<div class="cert-team v5-team">'+clubBadge(t.club,'mini')+'<div><b>'+esc(t.club)+'</b><small>'+esc(t.country)+'</small></div></div>').join(''):'<p>自由玩家</p>')+'</div><div><h3>英雄池</h3>'+poolHTML(s)+'</div></div>'+(s.formerTeammates.length?'<div class="cert-friends"><h3>曾并肩作战的队友</h3>'+esc(s.formerTeammates.join(' · '))+'</div>':'')+'<div class="cert-bottom"><span>我的职业之路</span><span>非官方 · 虚构成绩</span><b>'+theme.symbol+'</b></div></section>'
 }
 function saveCertificate(){
 if(!state)return;let s=state,r=careerRankings(s),hs=honors(s),kind=certTheme(s),theme=THEMES[kind],badges=regionMedals(s),clubs=s.teamHistory,heroes=heroPool(s),c=document.createElement('canvas');c.width=1200;c.height=3600;let ctx=c.getContext('2d'),y=0;
@@ -705,7 +916,7 @@ y=0;if(paint){let bg=ctx.createLinearGradient(0,0,1200,bgHeight);bg.addColorStop
 y=115;drawMark('brand',329,83,42,'#ff3d51');textLine('我的职业之路  ·  VALORANT / VCT',30,theme.color,true,625);textLine('生涯荣誉证书',32,theme.light);y+=8;drawAwardCanvas(ctx,kind,478,y-4,244,theme);y+=222;textLine(theme.name,32,theme.color,true);textLine(careerSuccess(s)?'生涯成功 · 职业目标达成':'未达成职业目标',23,careerSuccess(s)?'#8ce2ae':'#f6a2a5',true);y+=12;textLine(s.id,87,theme.light,true);textLine(s.name,38);textLine(getEnding(s)[0],51,theme.color,true);y+=16;
 if(paint){rect(75,y-35,510,120,theme.color);rect(615,y-35,510,120,theme.color)}
 let yr=y;ctx.font='25px sans-serif';ctx.fillStyle=theme.light;ctx.textAlign='center';ctx.fillText('世界职业选手',330,y+3);ctx.fillText('VCT 职业选手',870,y+3);ctx.font='bold 47px sans-serif';ctx.fillText(rankText(careerSuccess(s)?r.pro:null),330,y+65,470);ctx.fillText(rankText(r.vct),870,y+65,470);y=yr+135;
-textLine('最高排位  '+peakRankLabel(s),39,theme.color,true);textLine('模拟全球玩家前 '+r.pct+'%',26);y+=14;
+textLine('最高排位  '+peakRankLabel(s),39,theme.color,true); y+=14;
 if(badges.length){let w=1000/badges.length;badges.forEach((m,i)=>{let x=100+w*(i+.5);ctx.strokeStyle=m.color;ctx.fillStyle=m.color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-44,y-18);ctx.lineTo(x+44,y-18);ctx.lineTo(x+44,y+44);ctx.lineTo(x,y+68);ctx.lineTo(x-44,y+44);ctx.closePath();ctx.stroke();drawMark(m.mark,x-29,y-9,58,m.color);ctx.font='bold 20px sans-serif';ctx.fillText(m.code,x,y+98)});y+=151}
 if(hs.length){wrap(hs.map(h=>h[0]+' '+h[1]+(h[2]>1?' ×'+h[2]:'')).join('    '),30,theme.color);y+=14}
 textLine('本命英雄  '+(s.main?cnAgent(s.main):'未确定')+'     专属武器  '+(s.weapon||'未确定'),34,theme.light,true);wrap((s.skinAmbassador?'专属皮肤代言  ':'代表皮肤  ')+(s.skinAmbassador||s.skin||'默认外观'),29,theme.color);y+=25;textLine('战队履历',36,theme.color,true);
@@ -715,13 +926,12 @@ y+=38;textLine('我的职业之路  ·  非官方虚构模拟成绩',23,theme.co
 let height=Math.max(1550,draw(3600,false));c.height=height;ctx=c.getContext('2d');draw(height,true);let a=document.createElement('a');a.download='我的职业之路-'+s.id.replace(/[^a-zA-Z0-9_-]/g,'_')+'-荣誉证书.png';a.href=c.toDataURL('image/png');a.click()
 }
 function renderSummary(){
-stage='summary';let [ending,desc]=getEnding(state);$('#screen').innerHTML='<div class="hero"><h1>生涯结算</h1><p class="sub">'+(careerSuccess(state)?'职业目标达成':'本局未达成职业目标')+'</p></div>'+certificate(state)+'<div class="actions"><button class="secondary" id="saveCert">保存奖状 PNG</button><button class="secondary" id="allAch">成就档案</button><button class="primary" id="restart">立即重开</button></div><h2>本局荣誉</h2>'+achievementHTML(state.ach,false)+'<details class="summarylog"><summary>查看完整生涯记录</summary><div class="timeline">'+timelineHTML(state.log)+'</div></details>';$('#restart').onclick=restart;$('#allAch').onclick=showRecords;$('#saveCert').onclick=saveCertificate;window.scrollTo({top:0})}
+stage='summary';let [ending,desc]=getEnding(state);$('#screen').innerHTML='<div class="hero"><h1>生涯结算</h1><p class="sub">'+(careerSuccess(state)?'职业目标达成':'本局未达成职业目标')+'</p></div><section class="ending-panel '+(careerSuccess(state)?'ending-success':'ending-failure')+'"><h2>'+esc(ending)+'</h2><p>'+esc(desc)+'</p>'+(state.branch?'<div class="ending-choices"><b>你的关键选择</b>'+state.branch.choices.slice(-4).map(c=>'<div><span>'+esc(c.year)+'</span><strong>'+esc(c.choice)+'</strong></div>').join('')+'</div>':'')+'</section>'+certificate(state)+'<div class="actions"><button class="secondary" id="saveCert">保存奖状 PNG</button><button class="secondary" id="allAch">成就档案</button><button class="primary" id="restart">立即重开</button></div><h2>本局荣誉</h2>'+achievementHTML(state.ach,false)+'<details class="summarylog"><summary>查看完整生涯记录</summary><div class="timeline">'+timelineHTML(state.log)+'</div></details>';$('#restart').onclick=restart;$('#allAch').onclick=showRecords;$('#saveCert').onclick=saveCertificate;window.scrollTo({top:0})}
 function achievementHTML(ids,showLocked){let list=ACH.filter(a=>showLocked||ids.includes(a.id));return '<div class="achievements">'+list.map(a=>'<div class="achievement '+(ids.includes(a.id)?'':'locked')+'"><span class="medal">'+(ids.includes(a.id)?'◆':'◇')+'</span><div><strong>'+(a.desc.startsWith('隐藏：')&&!ids.includes(a.id)?'隐藏成就 · ？？？':a.name)+'</strong><p>'+(a.desc.startsWith('隐藏：')&&!ids.includes(a.id)?'等待在生涯故事中解锁。':a.desc)+'</p></div></div>').join('')+'</div>'}
 function showRecords(){$('#dialogTitle').textContent='成就档案';$('#dialogContent').innerHTML='<div class="scoregrid" style="grid-template-columns:repeat(3,1fr);margin:0 0 15px"><div class="scorebox"><small>重开次数</small><strong>'+record.runs+'</strong></div><div class="scorebox"><small>已获成就</small><strong>'+record.ach.length+'</strong></div><div class="scorebox"><small>最佳职业排名</small><strong>'+rankText(record.bestPro)+'</strong></div></div>'+achievementHTML(record.ach,true);$('#dialog').showModal()}
 function showTeams(){$('#dialogTitle').textContent='VCT 战队库';let count=Object.values(REGIONS).reduce((n,v)=>n+v.teams.length+v.extra.length,0);$('#dialogContent').innerHTML='<p class="sub">四大赛区 · '+count+' 支战队</p>'+Object.entries(REGIONS).map(([k,v])=>'<section class="teamlist"><h3 class="region-heading" style="--region-color:'+REGION_MEDALS[k].color+'">'+emblem(REGION_MEDALS[k].mark)+v.name+'</h3><div class="teamgrid">'+[...v.teams,...v.extra].map(t=>'<div class="team-tile">'+clubBadge(t)+'<b>'+teamCode(t)+'</b><span>'+t.split('|')[1]+'</span>'+(ROSTERS[teamCode(t)]?'<small>'+ROSTERS[teamCode(t)].join(' · ')+'</small>':'')+'</div>').join('')+'</div></section>').join('')+'<div class="source-links"><a href="https://valorantesports.com/en-US/season/115571062868511862/handbook" target="_blank" rel="noopener">2026 官方赛制及战队</a><a href="https://valorantesports.com/en-US/valorantesports/partner-teams" target="_blank" rel="noopener">2027 伙伴战队</a><a href="https://valorantesports.com/en-US/news/vct-2026-season-start-eyntk" target="_blank" rel="noopener">Challengers 晋级规则</a></div>';$('#dialog').showModal()}
 function restart(){clearInterval(timer);timer=null;state=null;selected=[];rerolls=0;boxReveal=null;logFilter='all';drawn=draw();alloc=[0,0,0,0,0];renderTalent();window.scrollTo({top:0})}
 $('#records').onclick=showRecords;$('#teams').onclick=showTeams;$('#closeDialog').onclick=()=>$('#dialog').close();$('#home').onclick=e=>{e.preventDefault();if(stage==='career'){if(!confirm('退出当前生涯并重新抽取天赋？'))return}restart()};updateRecords();restart();
-
 </script>
 </body></html>
 
