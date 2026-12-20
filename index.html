@@ -122,6 +122,15 @@ body{background:radial-gradient(ellipse at 15% 3%,#1a4161a6 0,transparent 34%),r
  .career-trophies span{font-size:11px}.career-trophies b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.journey-progress i{transition:none}}
+
+/* V10 — progressive reveal without forcing the reader to click */
+@keyframes storyIn {
+ from {opacity:0;transform:translateY(9px)}
+ to {opacity:1;transform:translateY(0)}
+}
+.live-story .story-enter{animation:storyIn .35s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--story-delay,0ms)}
+.decision-panel{animation:storyIn .28s ease-out both}
+@media(prefers-reduced-motion:reduce){.live-story .story-enter,.decision-panel{animation:none!important;opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="app">
@@ -284,7 +293,7 @@ const initialBudget=talents=>Math.max(1,Math.min(40,20+talents.reduce((n,t)=>n+(
 function teamMembers(club){let real=ROSTERS[teamCode(club)];return real?shuffle(real).slice(0,4):shuffle(['Luxil（虚构）','NovaRay（虚构）','Orbit（虚构）','EchoX（虚构）','Pulse（虚构）','Skyline（虚构）']).slice(0,4)}
 function heroPool(s){return Object.entries(s.mastery||{}).sort((a,b)=>b[1]-a[1]).map(([id,value])=>({id,name:cnAgent(id),role:AGENT_ROLE[id],value}));}
 function strongRoles(s){let groups={};for(let e of heroPool(s))groups[e.role]=Math.max(groups[e.role]||0,e.value);return Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([r,n])=>r);}
-function refreshSpecialty(s){let pool=heroPool(s);s.main=pool[0]?.id||null;s.role=pool[0]?.role||null;if(pool.length>=6)unlocked(s,'heroPool');if(strongRoles(s).length>=3)unlocked(s,'flexrole')}
+function refreshSpecialty(s){let pool=heroPool(s);s.main=s.branch?.mainChosen&&s.mastery[s.branch.mainChosen]!=null?s.branch.mainChosen:pool[0]?.id||null;s.role=s.main?AGENT_ROLE[s.main]:null;if(pool.length>=6)unlocked(s,'heroPool');if(strongRoles(s).length>=3)unlocked(s,'flexrole')}
 function audienceLevel(s){return s.fame>=70?'全球明星':s.fame>=40?'赛区人气选手':s.fame>=18?'社区名人':s.fame>=5?'小有名气':'默默无闻'}
 function careerRankings(s){
 let merit=s.best*1.25+Math.min(s.champ,5)*8.5+Math.min(s.trophy,7)*3.1+Math.min(s.mvp,7)*1.6+Math.min(s.proYears,12)*.36+Math.min(s.internationalTop,12)*.5;
@@ -340,6 +349,7 @@ s.heroLimit=n===1?rand(2,4):n===2?rand(3,5):rand(5,7);
 }
 function agentWeight(s,id){let n=META_WEIGHT[id]||1;if(s.year<=2022){if(['Jett','Raze','Sova','Omen','Viper','Cypher','Killjoy','Skye','Brimstone'].includes(id))n*=1.35;if(['Neon','Chamber','Fade'].includes(id))n*=.72}return n}
 function discover(s,newAgents=[]){
+if(s.branch?.preferredRole&&!s.branch.mainChosen&&!s.main)return;
 if(!s.roleProfile)roleProfile(s);
 let all=availableAgents(s.year).filter(a=>!s.mastery[a]&&s.roleProfile.includes(AGENT_ROLE[a]));
 if(s.year===2026&&s.phase<2)all=all.filter(a=>a!=='Miks'&&a!=='Hush');else if(s.year===2026&&s.phase<5)all=all.filter(a=>a!=='Hush');
@@ -348,7 +358,7 @@ let first=!s.main,known=strongRoles(s),roles=s.roleProfile.filter(r=>all.some(a=
 let desired=first?s.roleProfile[0]:weighted(roles.map(r=>[r,r===s.roleProfile[0]?5:known.includes(r)?2:3]));
 let candidates=all.filter(x=>AGENT_ROLE[x]===desired);if(!candidates.length)candidates=all;
 let agent=weighted(candidates.map(a=>[a,agentWeight(s,a)*(newAgents.includes(a)?1.35:1)]));
-let oldRoles=strongRoles(s),former=s.main;s.mastery[agent]=first?3.5:1.8+Math.random()*1.8;let switchMain=!first&&s.age<=23&&(s.mainChanges||0)<1&&agentWeight(s,agent)>=18&&Math.random()<(agent==='Neon'?.72:.22);if(switchMain){s.mastery[agent]=Math.min(15,s.mastery[former]+.25);if(s.mastery[former]>=s.mastery[agent])s.mastery[former]=s.mastery[agent]-.30;s.mainChanges=(s.mainChanges||0)+1;event(s,'本命转型 · '+cnAgent(agent),'你在新版本中找到更适合自己的打法。','major')}refreshSpecialty(s);unlocked(s,'main');
+let oldRoles=strongRoles(s),former=s.main;s.mastery[agent]=first?3.5:1.8+Math.random()*1.8;let switchMain=!s.branch?.mainChosen&&!first&&s.age<=23&&(s.mainChanges||0)<1&&agentWeight(s,agent)>=18&&Math.random()<(agent==='Neon'?.72:.22);if(switchMain){s.mastery[agent]=Math.min(15,s.mastery[former]+.25);if(s.mastery[former]>=s.mastery[agent])s.mastery[former]=s.mastery[agent]-.30;s.mainChanges=(s.mainChanges||0)+1;event(s,'本命转型 · '+cnAgent(agent),'你在新版本中找到更适合自己的打法。','major')}refreshSpecialty(s);unlocked(s,'main');
 let role=AGENT_ROLE[agent];event(s,first?'发现本命英雄 · '+cnAgent(agent):'扩充英雄池 · '+cnAgent(agent),first?'你发现 '+cnAgent(agent)+' 很适合自己的比赛风格，开始在'+role+'位积累经验。':'你掌握了'+cnAgent(agent)+'（'+role+'位）。'+(!oldRoles.includes(role)?'多了一个擅长位置。':'本位置的英雄池进一步扩大了。'),'good');
 effects(s,{talent:.22,mind:.18});
 }
@@ -443,7 +453,7 @@ if(s.age===14)event(s,'第一次社区赛','你参加了一场虚构社区友谊
 if(s.age===15){event(s,'老师注意到你的天赋','老师发现你对团队协作、数据分析和战术复盘很感兴趣，鼓励你保持学业，并合理发展电竞兴趣。','good');s.teacher=true;s.trialBoost+=1.0;effects(s,{talent:.65,mind:.5})}
 if(s.age>=14&&s.age<=17&&Math.random()<clamp((rating(s)-8)/12,.20,.88)){s.communityWins++;event(s,'校园 / 社区赛表现亮眼','你们拿下了一个模拟社区杯的好成绩。队友开始认真思考加入更正式的队伍。','good');effects(s,{team:.4,talent:.3})}
 if(s.age>=16&&s.tier===0&&(!s.branch||s.branch.youth!==false)&&rating(s)+s.trialBoost+(has(s,'coach')||has(s,'scout')?2:0)+rand(-2,3)>=13.5){
-s.tier=1;s.teamName=choose(CL_NAMES)+' 青训';unlocked(s,'youth');event(s,'收到学院试训邀请',s.teamName+' 的虚构教练注意到你的排位和团队表现，邀请你参加适龄青训模拟赛。','major');effects(s,{mind:.4,team:.25})}
+if(s.branch){requestAcademy(s)}else{s.tier=1;s.teamName=choose(CL_NAMES)+' 青训';unlocked(s,'youth');event(s,'收到学院试训邀请',s.teamName+' 的虚构教练注意到你的排位和团队表现，邀请你参加适龄青训模拟赛。','major');effects(s,{mind:.4,team:.25})}}
 if(s.age===17&&s.tier===1)event(s,'青训邀请赛','你和同龄选手参加了模拟学院赛，教练把复盘能力与团队配合列入考察。','good');
 story(s);developPool(s,true);skinStory(s);if(s.phase!==5)updateRank(s);statChecks(s);
 }
@@ -509,7 +519,7 @@ function award(id,title,desc){if(s.leaderboards.includes(title))return;s.leaderb
 if(r>=25){if(s.radiantNow===null)updateRank(s);let pos=clamp(Math.round(500*Math.exp(-(quality-25)*.82)),1,500);if(quality>=28.4&&Math.random()<.04)pos=1;
 s.radiantNow=pos;if(!s.radiantBest||pos<s.radiantBest){s.radiantBest=pos;s.radiantRegion=region}if(!s.radiantRecords[region]||pos<s.radiantRecords[region])s.radiantRecords[region]=pos;
 if(pos===1){award(server[1],region+'第一 · 无畏战魂','赛季排位榜首。');if(quality>=28&&Math.random()<.14)award('worldLadder','全球第一 · 无畏战魂','本局模拟排位全球榜首。')}}
-let main=heroPool(s)[0];quality-=r-rating(s);if(!main||main.value<10||quality<20.1)return;
+let main=heroPool(s).find(h=>h.id===s.main)||heroPool(s)[0];quality-=r-rating(s);if(!main||main.value<10||quality<20.1)return;
 let skill=quality+(main.value-10)*.18+(s.fame>=45?.35:0);
 let best=s.heroTitles[main.id]||0;
 if(best<1&&skill>=22.0&&Math.random()<.095){s.heroTitles[main.id]=1;award('heroTop10',region+' TOP 10 '+main.name,'你的本命英雄受到社区认可。')}
@@ -541,7 +551,7 @@ options.push(...[...known,...other].slice(0,n))
 add(s.region,3);
 if(s.stats.fund>=12){for(let r of shuffle(Object.keys(REGIONS).filter(r=>r!==s.region)).slice(0,2))add(r,1)}
 if(!options.length)return false;
-s.offer={type,options};event(s,type==='sign'?'收到职业邀约！':'转会窗口开启','你收到 '+options.length+' 份虚构战队邀约。'+(s.stats.fund<12?'现有资金仅支持本国签约。':'积蓄允许你考虑跨国签约。')+'请选择下一站。','major');return true
+s.offer={type,options:shuffle(options)};event(s,type==='sign'?'收到职业邀约！':'转会窗口开启','你收到 '+options.length+' 份虚构战队邀约。'+(s.stats.fund<12?'现有资金仅支持本国签约。':'积蓄允许你考虑跨国签约。')+'请选择下一站。','major');return true
 }
 function chooseOffer(s,club){
 let offer=s.offer;if(!offer)return false;
@@ -564,7 +574,7 @@ return
 if(s.crisis&&resolveCrisis(s))return;
 if(s.tier===3){if(s.age>20&&Math.random()<.20)makeOffers(s,'transfer');return}
 if(s.age>=18&&s.age<=26&&s.tier<=1&&r+boost+rand(-2,2) >=(s.branch?20.35:19.65)&&Math.random()<(s.branch?.34:.39)){s.tier=2;s.teamName=choose(CL_NAMES)+' Challengers';unlocked(s,'pro');event(s,'从青训到挑战者赛','你加入独立挑战者战队 '+s.teamName+'，先从次级联赛打出自己的名字。','major')}
-else if(s.age>=18&&s.tier===0&&r+rand(-1,2)>=12){s.tier=1;s.teamName=choose(CL_NAMES)+' 学院队';unlocked(s,'youth');event(s,'学院队试训','你进入学院队，开始参与虚构地区学院赛。','good')}
+else if(s.age>=18&&s.tier===0&&r+rand(-1,2)>=12){if(s.branch){if(s.age<=22)requestAcademy(s)}else{s.tier=1;s.teamName=choose(CL_NAMES)+' 学院队';unlocked(s,'youth');event(s,'学院队试训','你进入学院队，开始参与虚构地区学院赛。','good')}}
 if(s.age<=26&&s.tier===2&&r+(has(s,'genius')||has(s,'chosen')||has(s,'prodigy')?1.1:0)+rand(-2,2)>=(s.branch?20.35:19.65)&&Math.random()<(has(s,'unluckyTrial')?.25:has(s,'luckyStar')||has(s,'destiny')?.72:s.branch?.34:.38))makeOffers(s,'sign')
 }
 function startSeason(s){
@@ -681,7 +691,10 @@ ACH.push(...[
  ['myRoad','自己的道路','亲自完成十次生涯选择'],
  ['creatorToPro','从主播到职业','先经营内容，再正式签约 VCT'],
  ['integrity','竞技初心','面对不合规的邀约，维护比赛公平'],
- ['secondChance','重新出发','在职业挫折后重新选择发展道路']
+ ['secondChance','重新出发','在职业挫折后重新选择发展道路'],
+ ['viralClip','意外走红','模拟比赛片段在社区爆火'],
+ ['academyChoice','青训新章','自主选择一支虚构青训队'],
+ ['regionChoice','跨区追梦','获得并接受跨赛区发展机会']
 ].map(([id,name,desc])=>({id,name,desc})));
 const branchPathNames={explore:'探索兴趣',study:'学业与业余',creator:'内容创作者',pro:'职业之路'};
 function branchEnd(s,reason,desc,failed=true){
@@ -690,7 +703,7 @@ function branchEnd(s,reason,desc,failed=true){
 }
 function branchCard(s,id,title,desc,options){
  if(s.branch.seen.includes(id)||s.done)return false;
- s.branch.seen.push(id);s.branch.decision={id,title,desc,options};return true;
+ s.branch.seen.push(id);s.branch.decision={id,title,desc,options:shuffle(options)};return true;
 }
 function branchApply(s,e){effects(s,e);statChecks(s);}
 function branchCreator(s){
@@ -710,6 +723,7 @@ function chooseDecision(s,index){
  if(!s.done){updateRank(s);statChecks(s)}
  let delta=deltaText(before,s.stats);if(delta)s.log[logIndex].delta=delta;
  s.branch.last.delta=delta;
+ if(!s.done&&!s.branch.decision&&s.age===17&&d.id.startsWith('academy-')&&!s.branch.seen.includes('first-route'))branchRouteCard(s,'first-route','未来的发展方向','即将成年，接下来你想如何发展自己的电竞兴趣？');
  return true;
 }
 function branchRouteCard(s,id,title,desc){
@@ -724,7 +738,9 @@ function branchRouteCard(s,id,title,desc){
 function branchSchedule(s,first=false){
  if(!s.branch||s.done||s.offer||s.branch.decision)return;
  let b=s.branch,a=s.age,p=s.phase,q=rating(s);
- if(first){
+ if(first){branchRoleCard(s);return}
+ if(a===13&&!b.mainChosen&&branchHeroCard(s,'first-hero',b.preferredRole,'发现你的本命英雄'))return;
+ if(a===14&&!b.seen.includes('first')){
  let good=q+rand(-2,3)>=5.5;
  branchCard(s,'first',good?'发现你的游戏天赋':'第一次接触竞技游戏',good?'同学发现你对游戏的理解和反应十分亮眼。你想怎样发展这份兴趣？':'刚开始打排位，你经常跟不上队友。不过你对竞争与团队合作产生了兴趣。',
  [['课余练习个人技术','偏重游戏天赋和反应 · 保持正常学习',()=>{s.focus='mechanics';branchApply(s,{talent:.7,reaction:.6})}],
@@ -732,6 +748,7 @@ function branchSchedule(s,first=false){
   ['和同学一起玩','偏重团队合作 · 在社区赛中积累经验',()=>{s.focus='teamwork';branchApply(s,{team:1.1,mind:.3})}]]);
  return;
  }
+ if(b.academyInvite&&branchAcademyCard(s))return;
  if(a===15&&branchCard(s,'school','老师发现了你的特长','老师建议你在正常学习之外，找到最适合自己的发展方向。',[
  ['参加适龄校园与社区比赛','提升协作 · 为青训做准备',()=>{b.youth=true;s.trialBoost+=.45;s.focus='teamwork';branchApply(s,{team:.65,mind:.25})}],
  ['专注学业与战术研究','提升思维 · 暂时减少正式赛事',()=>{b.youth=false;s.focus='tactical';branchApply(s,{mind:1.1,fund:.4})}],
@@ -755,6 +772,8 @@ function branchSchedule(s,first=false){
  ['暂时休整，调整状态','短期状态下滑 · 获得复出机会',()=>{s.crisis=0;s.injury=1;branchApply(s,{team:.35,mind:.6});unlocked(s,'secondChance')}],
  ['寻找新的发展机会','离开现队 · 回到挑战者赛或社区',()=>{s.crisis=0;s.tier=Math.min(s.tier,2);s.teamName=choose(CL_NAMES)+' Challengers';s.teammates=[];b.path='pro';branchApply(s,{fund:-.8,team:-.4});s.season=makeSeason(s);rememberTeam(s);unlocked(s,'secondChance')}]
  ]))return;
+ if(p===5&&s.tier<3&&a>=18&&a<=24&&branchRegionCard(s))return;
+ if([1,3].includes(p)&&a>=18&&a<=27&&branchSpecial(s))return;
  // Adult content/education routes can convert to professional play later.
  if(p===5&&s.tier!==3&&[19,22,25].includes(a)&&(b.path!=='pro'||(a===22&&s.stats.fund>=.15))&&branchRouteCard(s,'route-'+a,'有人注意到了你的表现',b.path==='creator'?'你的公开复盘获得了关注，社区教练愿意考察你。要尝试职业路线吗？':b.path==='pro'?'暂时没有取得 VCT 签约，你可以继续试训，也可以重新考虑其他发展路线。':'你在业余比赛中积累了经验，出现了新的试训或创作机会。'))return;
  if(p===5&&s.tier!==3&&b.path==='pro'&&s.stats.fund<.15&&a>=19&&!b.budgetPlan&&branchCard(s,'money-'+a,'试训资金出现困难','模拟预算不足，继续参加高成本试训可能让职业计划无法维持。',[
@@ -798,13 +817,142 @@ function advance(s){
  simulateStep(s);
  if(s.branch&&!s.done)branchSchedule(s);
 }
+
+// V10: player-selected roles, hero identity, scout decisions and rare life stories.
+const ROLE_TRIALS={
+ '决斗':['喜欢主动打开空间、追求个人发挥','mechanics'],
+ '先锋':['喜欢收集信息、帮助队伍创造进攻机会','tactical'],
+ '控场':['喜欢把控节奏、研究阵容与全局','tactical'],
+ '哨卫':['喜欢保护队友、关注细节和团队协作','teamwork']
+};
+function branchRoleCard(s){
+ return branchCard(s,'first-role','第一次打开游戏','你对这个全新的竞技世界充满好奇。先选择一个位置体验吧，之后再找到真正喜欢的英雄。',CORE_ROLES.map(role=>[role,ROLE_TRIALS[role][0],()=>{
+  let b=s.branch;b.preferredRole=role;roleProfile(s);
+  let n=s.roleProfile.length;s.roleProfile=[role,...s.roleProfile.filter(r=>r!==role)].slice(0,n);
+  s.focus=ROLE_TRIALS[role][1];
+  event(s,'初次体验 · '+role,'你开始体验这个位置的特点，逐渐了解它在团队里的价值。','good');
+ }]));
+}
+function branchHeroAvailability(s,role){
+ let all=availableAgents(s.year).filter(id=>AGENT_ROLE[id]===role);
+ if(s.year===2026&&s.phase<2)all=all.filter(id=>id!=='Miks'&&id!=='Hush');
+ else if(s.year===2026&&s.phase<5)all=all.filter(id=>id!=='Hush');
+ return all;
+}
+function branchSetMain(s,agent){
+ if(!branchHeroAvailability(s,AGENT_ROLE[agent]).includes(agent))return;
+ if(!s.roleProfile)roleProfile(s);let role=AGENT_ROLE[agent];
+ if(!s.roleProfile.includes(role)){
+  if(s.roleProfile.length>=3)s.roleProfile.pop();
+  s.roleProfile.unshift(role);
+ }
+ if(!Object.hasOwn(s.mastery,agent)&&Object.keys(s.mastery).length>=s.heroLimit){
+  let drop=Object.keys(s.mastery).filter(id=>id!==s.main).sort((a,b)=>s.mastery[a]-s.mastery[b])[0];if(drop)delete s.mastery[drop];
+ }
+ s.mastery[agent]=Math.max(s.mastery[agent]||0,s.main?Math.min(15,(s.mastery[s.main]||3)+.1):3.5);
+ s.branch.mainChosen=agent;s.branch.preferredRole=role;
+ refreshSpecialty(s);unlocked(s,'main');
+ event(s,'确定本命英雄 · '+cnAgent(agent),'你选择了自己真正喜欢的'+role+'位英雄。这一决定将保留在最终生涯履历中。','major');
+}
+function branchHeroCard(s,id,role,title){
+ let options=branchHeroAvailability(s,role).map(agent=>[cnAgent(agent),role+'位 · 将其作为自己的本命英雄',()=>branchSetMain(s,agent)]);
+ if(!options.length)return false;
+ return branchCard(s,id,title,'体验过'+role+'位后，你开始发现不同英雄的特点。选择一名你最想长期练习的英雄。',options);
+}
+function requestAcademy(s){
+ if(!s.branch||s.branch.academyInvite||s.branch.seen.includes('academy-'+s.region))return false;
+ s.branch.academyInvite=true;
+ event(s,'青训教练发来消息','你的虚构社区赛事成绩和团队表现引起了当地青训教练的注意。你获得了几个模拟青训试训机会。','major');
+ return true;
+}
+function branchAcademyCard(s){
+ let b=s.branch,code=s.region;
+ if(!b.academyInvite)return false;
+ if(b.seen.includes('academy-'+code)){b.academyInvite=false;return false}
+ let teams=shuffle(clubPool(code,s.year)).slice(0,3);
+ let styles=shuffle([
+  ['技术型青训','偏重个人技术与反应','mechanics',{talent:.45,reaction:.25}],
+  ['战术型青训','偏重游戏思维与复盘','tactical',{mind:.6}],
+  ['团队型青训','偏重沟通与团队配合','teamwork',{team:.6}]
+ ]);
+ let options=teams.map((club,i)=>{
+  let style=styles[i%styles.length];
+  return [teamCode(club)+' 青训',style[0]+' · '+style[1]+'（模拟邀约）',()=>{
+   b.academyInvite=false;s.tier=1;s.teamName=teamCode(club)+' 青训';s.academyParent=club;s.focus=style[2];s.trialBoost=Math.min(3,s.trialBoost+.35);
+   unlocked(s,'youth');unlocked(s,'academyChoice');rememberTeam(s);branchApply(s,style[3]);
+   event(s,'加入 '+s.teamName,'你接受了虚构青训邀约，开始在兼顾学习与生活的前提下积累赛事经验。','major');
+  }];
+ });
+ options.push(['暂时不加入青训','保留学习、社区比赛和其他发展机会',()=>{b.academyInvite=false;event(s,'暂缓青训计划','你决定先积累经验，将来仍可争取挑战者赛试训。','good')}]);
+ return branchCard(s,'academy-'+code,'青训邀约 · 选择你的队伍','几支战队的模拟青训计划向你发出了邀请。你可以选择不同的培养方向，也可以暂缓加入。',options);
+}
+function branchRegionCard(s){
+ let b=s.branch,q=rating(s);
+ if(b.seen.includes('region-opportunity')||q<17.5||s.stats.fund<5||!(s.fame>=14||s.communityWins>=3||s.tier>=1))return false;
+ if(Math.random()>.40)return false;
+ let targets=shuffle(Object.keys(REGIONS).filter(r=>r!==s.region)).slice(0,s.stats.fund>=12?3:2);
+ let options=targets.map(r=>{
+  let destination=countryFor(r);
+  return [REGIONS[r].name,'模拟跨区发展 · 预算 −¥1,200'+(s.tier?' · 需重新争取当地队伍名额':''),()=>{
+   if(s.stats.fund<1.2){event(s,'跨区计划调整','目前的模拟预算不足，你继续留在原赛区发展。','bad');return}
+   if(s.tier){s.tier=0;s.teamName='无战队';s.teammates=[];s.academyParent=null;}
+   relocate(s,r,null,'选择新的赛区发展计划',destination);unlocked(s,'regionChoice');
+   b.prep=Math.min(2,b.prep+.2);b.cooldown=0;
+   if(s.age<=22&&rating(s)>=18){requestAcademy(s);branchAcademyCard(s)}
+   else event(s,'新的地区机会','你可以在这个赛区通过社区赛事或后续试训争取签约。','good');
+  }];
+ });
+ options.push(['留在 '+REGIONS[s.region].name,'保留现有赛区经验、队伍关系和储蓄',()=>{branchApply(s,{team:.25});event(s,'留在熟悉的赛区','你拒绝了这次跨区机会，继续积累本地赛事经验。','good')}]);
+ return branchCard(s,'region-opportunity','跨赛区发展机会','你的比赛成绩和现有模拟预算达到了考察条件，其他赛区向你开放了新的发展机会。是否尝试一条不同的道路？',options);
+}
+function branchSpecial(s){
+ let b=s.branch,p=s.phase;
+ if((b.specialCount||0)>=4||Math.random()>.18)return false;
+ let cards=[];
+ if(typeof b.viralEligible!=='boolean')b.viralEligible=Math.random()<clamp(.23+(b.content?.10:0)+s.fame/350,.23,.43);
+ if(b.viralEligible&&!b.seen.includes('viral-clip'))cards.push(()=>branchCard(s,'viral-clip','一条比赛视频意外爆火','你之前分享的比赛高光片段在虚构社区中迅速传播，许多人开始关注你的游戏 ID。你的下一步是什么？',[
+  ['继续专注比赛','保留新增知名度 · 不改变当前发展路线',()=>{s.fame+=9;branchApply(s,{mind:.25});unlocked(s,'viralClip');event(s,'高光时刻','观众记住了你的比赛表现。你选择继续按照原有计划发展。','good')}],
+  ['尝试制作复盘内容','知名度与虚拟收入增加 · 打开创作机会',()=>{s.fame+=13;b.content=true;branchApply(s,{fund:1.1,mind:.35});unlocked(s,'viralClip');if(s.tier===0||b.path==='study')branchCreator(s);event(s,'成为社区新面孔','更多观众开始关注你的比赛分析和创作风格。','major')}],
+  ['和队友分享这份关注','团队合作提升 · 全队获得更多社区曝光',()=>{s.fame+=7;branchApply(s,{team:.85});unlocked(s,'viralClip');event(s,'全队共同走红','你在后续内容中认可队友贡献，虚构社区开始关注整个团队。','good')}]
+ ]));
+ if(!b.seen.includes('meme'))cards.push(()=>branchCard(s,'meme','意外成为表情包','一次虚构比赛中的搞笑操作被社区做成了表情包，朋友开始用你的 ID 玩梗。你会如何回应？',[
+  ['大方分享趣事','知名度提升 · 与社区保持友善互动',()=>{s.fame+=5;branchApply(s,{team:.25})}],
+  ['暂时远离评论区','保持专注 · 思维略有提升',()=>branchApply(s,{mind:.4})],
+  ['用下一场比赛重新证明自己','侧重个人技术 · 不再追逐额外曝光',()=>{s.focus='mechanics';branchApply(s,{talent:.3,reaction:.3})}]
+ ]));
+ if(!b.seen.includes('old-friend'))cards.push(()=>branchCard(s,'old-friend','排位遇到了多年未见的朋友','曾经和你一起入坑的队友，如今也有了自己的电竞经历。你们意外在一场模拟排位中重逢。',[
+  ['一起复盘这场比赛','战术思维与默契提升',()=>branchApply(s,{mind:.4,team:.45})],
+  ['参加一次友谊赛','团队协作提升 · 获得社区经历',()=>{s.communityWins++;branchApply(s,{team:.5})}],
+  ['祝福对方，继续原计划','保持自己的训练方向',()=>branchApply(s,{mind:.25})]
+ ]));
+ if(!b.seen.includes('commentary')&&s.fame>=8)cards.push(()=>branchCard(s,'commentary','社区活动邀请你解说比赛','一场虚构赛事希望你为观众解释双方的阵容和表现。你并不是职业解说，但这是一次有趣的机会。',[
+  ['参与解说','提高游戏思维 · 增加知名度和模拟收入',()=>{s.fame+=5;branchApply(s,{mind:.65,fund:.55})}],
+  ['只参加赛后讨论','积累团队沟通经验',()=>branchApply(s,{team:.4,mind:.2})],
+  ['婉拒，保持比赛计划','维持专注与个人训练',()=>branchApply(s,{talent:.25,reaction:.2})]
+ ]));
+ if(!b.seen.includes('guide')&&s.stats.mind>=14)cards.push(()=>branchCard(s,'guide','社区收录了你的英雄攻略','你对本命英雄的理解引起了社区编辑的注意，对方希望收录你之前的公开复盘。',[
+  ['补充比赛经验','加深游戏思维 · 获得社区知名度',()=>{s.fame+=4;branchApply(s,{mind:.5})}],
+  ['邀请队友一起完善','提高团队合作 · 分享经验',()=>{s.fame+=3;branchApply(s,{team:.55,mind:.2})}],
+  ['先专心准备下一场比赛','保持原有训练方向',()=>branchApply(s,{talent:.25})]
+ ]));
+ if(!b.seen.includes('main-rethink')&&s.main&&branchHeroAvailability(s,s.role).some(id=>id!==s.main)){
+  let alt=branchHeroAvailability(s,s.role).filter(id=>id!==s.main);
+  cards.push(()=>branchCard(s,'main-rethink','版本更新后的新发现','最近的版本变化让你对其他'+s.role+'英雄产生了兴趣。要坚持 '+cnAgent(s.main)+'，还是尝试转型？',[
+   ['坚持 '+cnAgent(s.main),'保留本命 · 继续深化熟练度',()=>{s.mastery[s.main]=Math.min(15,s.mastery[s.main]+.6);branchApply(s,{mind:.25})}],
+   ...alt.map(agent=>['改练 '+cnAgent(agent),'主动更换本命英雄'+(!s.mastery[agent]&&Object.keys(s.mastery).length>=s.heroLimit?' · 替换最低熟练度的非本命英雄':' · 保留原有英雄池'),()=>{branchSetMain(s,agent);branchApply(s,{mind:.3})}])
+  ]));
+ }
+ if(!cards.length)return false;
+ let shown=choose(cards)();if(shown)b.specialCount=(b.specialCount||0)+1;
+ return shown;
+}
 </script><script>
 'use strict';
 const $=s=>document.querySelector(s);
 const storeKey='vct-career-record-v3';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function loadRecords(){try{let p=JSON.parse(localStorage.getItem(storeKey)||'null');if(p)return p;let old=JSON.parse(localStorage.getItem('vct-career-record-v2')||localStorage.getItem('vct-career-record-v1')||'null');if(old)return {ach:old.ach.filter(id=>ACH.some(a=>a.id===id)),runs:old.runs||0,bestPro:null,bestVct:null};}catch{}return {ach:[],runs:0,bestPro:null,bestVct:null}}
-let expandedHistory=false,expandedProfile=false;
+let expandedHistory=false,expandedProfile=false,lastRenderedLog=0,pageEvents=[];
 let record=loadRecords(),drawn=[],selected=[],alloc=[0,0,0,0,0],stage='talent',state=null,timer=null,region='CN',route='open',speed=420,playerName='',playerId='',gender='male',rerolls=0,boxReveal=null,logFilter='all';
 const talents=()=>selected.map(id=>T.find(t=>t.id===id));
 const identity=()=>'<div class="identity"><h3>创建选手</h3><div class="identity-grid"><label>选手姓名<input id="playerName" maxlength="24" value="'+esc(playerName)+'"></label><label>游戏 ID<input id="playerId" maxlength="20" value="'+esc(playerId)+'"></label><div><label>角色性别</label><div class="gender"><button class="secondary '+(gender==='male'?'active':'')+'" data-gender="male">男</button><button class="secondary '+(gender==='female'?'active':'')+'" data-gender="female">女</button></div></div></div></div>';
@@ -822,9 +970,9 @@ function renderAlloc(){
 stage='alloc';let budget=initialBudget(talents()),rem=budget-alloc.reduce((a,b)=>a+b,0);$('#screen').innerHTML=steps(1)+'<div class="sectionhead"><div><h2>分配初始属性</h2><p>基础 20 点'+(budget===20?'': ' · 天赋 '+(budget>20?'+':'')+(budget-20))+' · 单项最多分配 8 点。</p></div></div>'+(boxReveal?'<div class="box-reveal '+boxReveal.rarity+'"><b>命运盲盒 · 已开启</b><span>获得 '+boxReveal.name+'（'+RARITY[boxReveal.rarity]+'）</span></div>':'')+'<div class="selectedlist">'+selected.map(id=>{let t=T.find(t=>t.id===id);return '<span class="chip '+t.rarity+'">'+t.name+'</span>'}).join('')+'</div><div class="points"><div class="left"><b>剩余属性点</b></div><div class="right"><strong>'+rem+'</strong><small> / '+budget+'</small></div></div><div class="stats-list">'+KEYS.map((k,i)=>'<div class="alloc"><div><h3>'+LABELS[i]+'</h3><div class="allocmeter">'+Array.from({length:8},(_,j)=>'<span class="'+(j<alloc[i]?'fill':'')+'"></span>').join('')+'</div></div><div class="counter"><button data-stat="'+i+'" data-change="-1" aria-label="减少'+LABELS[i]+'" '+(!alloc[i]?'disabled':'')+'>−</button><span>'+alloc[i]+'</span><button data-stat="'+i+'" data-change="1" aria-label="增加'+LABELS[i]+'" '+(rem===0||alloc[i]>=8?'disabled':'')+'>+</button></div></div>').join('')+'</div><div class="settings"><div><label for="region">出身赛区</label><select id="region">'+Object.entries(REGIONS).map(([k,v])=>'<option value="'+k+'" '+(region===k?'selected':'')+'>'+v.name+'</option>').join('')+'</select></div><div><label for="route">初始赛道</label><select id="route"><option value="open" '+(route==='open'?'selected':'')+'>开放赛道</option><option value="gc" '+(route==='gc'?'selected':'')+'>Game Changers 改变者赛</option></select></div></div><div class="actions"><button class="secondary" id="back">返回</button><button class="secondary" id="random">随机分配</button><button class="primary" id="start" '+(rem?'disabled':'')+'>开启生涯</button></div>';
 document.querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.stat),d=Number(b.dataset.change);if(d===1&&rem>0&&alloc[i]<8||d===-1&&alloc[i]>0)alloc[i]+=d;renderAlloc()});
 $('#region').onchange=e=>region=e.target.value;$('#route').onchange=e=>route=e.target.value;
-$('#back').onclick=renderTalent;$('#random').onclick=()=>{alloc=randomAlloc(budget);renderAlloc()};$('#start').onclick=()=>{state=init(talents(),alloc,region,route,{name:playerName.trim(),id:playerId.trim(),gender,interactive:true});expandedHistory=false;expandedProfile=false;updateRecords();renderCareer();startAuto();window.scrollTo({top:0})}}
+$('#back').onclick=renderTalent;$('#random').onclick=()=>{alloc=randomAlloc(budget);renderAlloc()};$('#start').onclick=()=>{state=init(talents(),alloc,region,route,{name:playerName.trim(),id:playerId.trim(),gender,interactive:true});expandedHistory=false;expandedProfile=false;lastRenderedLog=0;pageEvents=[];updateRecords();renderCareer();startAuto();window.scrollTo({top:0})}}
 const eventStyle=e=>e.type==='champion'||e.title.includes('Champions 全球冠军赛 · 冠军')?'champion':e.type==='masters'||/大师赛.*· 冠军/.test(e.title)?'masters':e.type;
-function eventHTML(e){let cls=eventStyle(e);return '<article class="event '+esc(cls||'')+'"><div class="event-age"><span>'+esc(e.month||'本年')+'</span></div><div><strong>'+esc(e.title)+'</strong>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+(e.delta?'<p class="delta">'+esc(e.delta)+'</p>':'')+'</div></article>'}
+function eventHTML(e,reveal=-1){let cls=eventStyle(e);return '<article class="event '+esc(cls||'')+(reveal>=0?' story-enter':'')+'"'+(reveal>=0?' style="--story-delay:'+Math.min(1500,reveal*245)+'ms"':'')+'><div class="event-age"><span>'+esc(e.month||'本年')+'</span></div><div><strong>'+esc(e.title)+'</strong>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+(e.delta?'<p class="delta">'+esc(e.delta)+'</p>':'')+'</div></article>'}
 function timelineHTML(log,filter='all'){let events=filter==='important'?log.filter(e=>['major','champion','masters','hidden','bad'].includes(eventStyle(e))):log;let prev=null;return events.map(e=>{let head=e.year!==prev?'<div class="timeline-year"><b>'+e.year+'</b><span>'+e.age+' 岁</span></div>':'';prev=e.year;return head+eventHTML(e)}).join('')||'<p class="hint">暂无重要事件</p>'}
 function strip(){return '<div class="statstrip">'+KEYS.map((k,i)=>'<div class="statbox"><span>'+LABELS[i]+'</span><strong>'+score(state.stats[k])+'</strong><div class="bar"><i style="width:'+clamp(state.stats[k]/Math.max(20,...KEYS.map(x=>state.stats[x]))*100,0,100)+'%"></i></div>'+(k==='fund'?'<em>'+money(state.stats.fund)+' 模拟</em>':'')+'</div>').join('')+'</div>'}
 function status(){if(state.streamer&&state.tier===0)return '电竞主播';return state.route==='gc'&&state.tier===2?'Game Changers 选手':['自由玩家','学院 / 青训选手','Challengers 挑战者选手','VCT 职业选手'][state.tier]}
@@ -846,14 +994,14 @@ return '<section class="decision-panel" aria-label="重要生涯选择"><div cla
 }
 function compactStats(){return '<div class="compact-stats">'+KEYS.map((k,i)=>'<div><span>'+LABELS[i]+'</span><strong>'+score(state.stats[k])+'</strong></div>').join('')+'</div>'}
 function careerProfile(){
-return '<div class="profile-details"><div class="statusrow"><span>赛区</span><b>'+REGIONS[state.region].name+'</b></div><div class="statusrow"><span>战队</span><b>'+esc(teamDisplay(state.teamName))+'</b></div><div class="statusrow"><span>最高段位</span><b>'+esc(peakRankLabel(state))+'</b></div><div class="statusrow"><span>专属武器 / 皮肤</span><b>'+esc([state.weapon,state.skin].filter(Boolean).join(' · ')||'待发现')+'</b></div><div class="statusrow"><span>不擅长位置</span><b>'+esc(CORE_ROLES.filter(r=>!state.roleProfile?.includes(r)).join(' / '))+'</b></div><div class="statusrow"><span>人气</span><b>'+audienceLevel(state)+'</b></div><div class="statusrow"><span>当前训练</span><b>'+FOCUS.find(f=>f[0]===state.focus)[1]+'</b></div>'+poolHTML(state)+(state.teammates.length?'<div class="poolchips">'+state.teammates.map(n=>'<span class="poolchip">'+esc(n)+'</span>').join('')+'</div>':'')+(state.age>=18&&state.season?calendar():'')+seasonStanding()+'</div>';
+return '<div class="profile-details"><div class="statusrow"><span>赛区</span><b>'+REGIONS[state.region].name+'</b></div><div class="statusrow"><span>战队</span><b>'+esc(teamDisplay(state.teamName))+'</b></div><div class="statusrow"><span>最高段位</span><b>'+esc(peakRankLabel(state))+'</b></div><div class="statusrow"><span>本命英雄</span><b>'+esc(state.main?cnAgent(state.main)+' · '+state.role:'尚未选择')+'</b></div><div class="statusrow"><span>专属武器 / 皮肤</span><b>'+esc([state.weapon,state.skin].filter(Boolean).join(' · ')||'待发现')+'</b></div><div class="statusrow"><span>不擅长位置</span><b>'+esc(CORE_ROLES.filter(r=>!state.roleProfile?.includes(r)).join(' / '))+'</b></div><div class="statusrow"><span>人气</span><b>'+audienceLevel(state)+'</b></div><div class="statusrow"><span>当前训练</span><b>'+FOCUS.find(f=>f[0]===state.focus)[1]+'</b></div>'+poolHTML(state)+(state.teammates.length?'<div class="poolchips">'+state.teammates.map(n=>'<span class="poolchip">'+esc(n)+'</span>').join('')+'</div>':'')+(state.age>=18&&state.season?calendar():'')+seasonStanding()+'</div>';
 }
 function renderCareer(scroll=true){
 stage='career';let pending=!!(state.offer||state.branch?.decision);if(pending&&timer){clearInterval(timer);timer=null}
-let b=state.branch,prev=b?.last,events=state.log.slice(-3).reverse(),high=state.log.slice(-9).reverse().find(e=>e.type==='champion'||e.type==='masters'||e.type==='hidden');
-if(high&&!events.includes(high))events.unshift(high);
-$('#screen').innerHTML='<div class="journey-head"><div><div class="journey-year">'+state.year+' <span>· '+state.age+' 岁</span></div><h1>'+esc(state.id)+'</h1><p>'+status()+' · '+esc(teamDisplay(state.teamName))+'</p></div><div class="journey-state '+(pending?'waiting':'')+'"><span></span>'+(pending?'等待你的决定':'生涯自动推进')+'</div></div><div class="journey-progress"><i style="width:'+clamp((state.age-12+(state.age>=18?Math.max(0,state.phase)/6:0))/16*100,0,100)+'%"></i></div><div class="journey-overview"><div><span>当前排位</span><b>'+esc(rankLabel(state))+'</b></div><div><span>模拟预算</span><b>'+money(state.stats.fund)+'</b></div><div><span>发展方向</span><b>'+esc(state.tier===3?'VCT 职业':branchPathNames[b?.path]||'职业生涯')+'</b></div></div>'+compactStats()+choicePanel()+offerPanel()+(prev&&b.tick-prev.tick<=3?'<div class="choice-feedback"><b>你的选择：'+esc(prev.title)+'</b><span>'+esc(prev.delta||prev.desc)+'</span></div>':'')+'<section class="live-story"><div class="live-story-head"><h2>最新剧情</h2><span>'+state.year+' · '+(state.age>=18&&state.phase>=0?PHASES[state.phase][0]:'成长阶段')+'</span></div>'+events.map(eventHTML).join('')+'</section><div class="career-trophies"><div><b>'+state.champ+'</b><span>全球冠军</span></div><div><b>'+state.trophy+'</b><span>大师赛冠军</span></div><div><b>'+state.gcChamp+'</b><span>改变者冠军</span></div><div><b>'+state.mvp+'</b><span>赛事 MVP</span></div></div><details class="journey-details" id="profileDetails" '+(expandedProfile?'open':'')+'><summary>选手档案与赛季进度</summary>'+careerProfile()+'</details><details class="journey-details" id="historyDetails" '+(expandedHistory?'open':'')+'><summary>完整生涯记录（'+state.log.length+'）</summary>'+(expandedHistory?'<div class="timeline" id="timeline">'+timelineHTML(state.log)+'</div>':'')+'</details>';
+let b=state.branch,prev=b?.last,fresh=state.log.slice(lastRenderedLog);if(fresh.length){pageEvents=fresh;lastRenderedLog=state.log.length}if(!pageEvents.length)pageEvents=state.log.slice(-3);let events=pageEvents;
+$('#screen').innerHTML='<div class="journey-head"><div><div class="journey-year">'+state.year+' <span>· '+state.age+' 岁</span></div><h1>'+esc(state.id)+'</h1><p>'+status()+' · '+esc(teamDisplay(state.teamName))+(state.main?' · 本命 '+esc(cnAgent(state.main)):b?.preferredRole?' · '+esc(b.preferredRole):'')+'</p></div><div class="journey-state '+(pending?'waiting':'')+'"><span></span>'+(pending?'等待你的决定':'生涯自动推进')+'</div></div><div class="journey-progress"><i style="width:'+clamp((state.age-12+(state.age>=18?Math.max(0,state.phase)/6:0))/16*100,0,100)+'%"></i></div><div class="journey-overview"><div><span>当前排位</span><b>'+esc(rankLabel(state))+'</b></div><div><span>模拟预算</span><b>'+money(state.stats.fund)+'</b></div><div><span>发展方向</span><b>'+esc(state.tier===3?'VCT 职业':branchPathNames[b?.path]||'职业生涯')+'</b></div></div>'+compactStats()+choicePanel()+offerPanel()+(prev&&b.tick-prev.tick<=3?'<div class="choice-feedback"><b>你的选择：'+esc(prev.title)+'</b><span>'+esc(prev.delta||prev.desc)+'</span></div>':'')+'<section class="live-story"><div class="live-story-head"><h2>最新剧情</h2><span>'+state.year+' · '+(state.age>=18&&state.phase>=0?PHASES[state.phase][0]:'成长阶段')+'</span></div>'+events.map((e,i)=>eventHTML(e,fresh.length?i:-1)).join('')+'</section><div class="career-trophies"><div><b>'+state.champ+'</b><span>全球冠军</span></div><div><b>'+state.trophy+'</b><span>大师赛冠军</span></div><div><b>'+state.gcChamp+'</b><span>改变者冠军</span></div><div><b>'+state.mvp+'</b><span>赛事 MVP</span></div></div><details class="journey-details" id="profileDetails" '+(expandedProfile?'open':'')+'><summary>选手档案与赛季进度</summary>'+careerProfile()+'</details><details class="journey-details" id="historyDetails" '+(expandedHistory?'open':'')+'><summary>完整生涯记录（'+state.log.length+'）</summary>'+(expandedHistory?'<div class="timeline" id="timeline">'+timelineHTML(state.log)+'</div>':'')+'</details>';
 let history=$('#historyDetails');history.ontoggle=()=>{expandedHistory=history.open;if(history.open&&!$('#timeline'))renderCareer(false)};
+if(pending&&scroll)window.scrollTo({top:0,behavior:'auto'});
 let profile=$('#profileDetails');profile.ontoggle=()=>{expandedProfile=profile.open};
 if(expandedHistory&&scroll){let el=$('#timeline');if(el)el.scrollTop=el.scrollHeight}
 document.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{if(!chooseDecision(state,Number(btn.dataset.choice)))return;completeOrContinue();});
@@ -862,7 +1010,7 @@ if($('#stay'))$('#stay').onclick=()=>{if(!state.offer)return;chooseOffer(state,'
 }
 function startAuto(){
 if(!state||state.done||state.offer||state.branch?.decision||timer)return;
-timer=setInterval(()=>{if($('#dialog').open)return;step()},760);
+timer=setInterval(()=>{if(document.hidden||$('#dialog').open)return;step()},2700);
 }
 function completeOrContinue(){
 updateRecords();
@@ -930,7 +1078,7 @@ stage='summary';let [ending,desc]=getEnding(state);$('#screen').innerHTML='<div 
 function achievementHTML(ids,showLocked){let list=ACH.filter(a=>showLocked||ids.includes(a.id));return '<div class="achievements">'+list.map(a=>'<div class="achievement '+(ids.includes(a.id)?'':'locked')+'"><span class="medal">'+(ids.includes(a.id)?'◆':'◇')+'</span><div><strong>'+(a.desc.startsWith('隐藏：')&&!ids.includes(a.id)?'隐藏成就 · ？？？':a.name)+'</strong><p>'+(a.desc.startsWith('隐藏：')&&!ids.includes(a.id)?'等待在生涯故事中解锁。':a.desc)+'</p></div></div>').join('')+'</div>'}
 function showRecords(){$('#dialogTitle').textContent='成就档案';$('#dialogContent').innerHTML='<div class="scoregrid" style="grid-template-columns:repeat(3,1fr);margin:0 0 15px"><div class="scorebox"><small>重开次数</small><strong>'+record.runs+'</strong></div><div class="scorebox"><small>已获成就</small><strong>'+record.ach.length+'</strong></div><div class="scorebox"><small>最佳职业排名</small><strong>'+rankText(record.bestPro)+'</strong></div></div>'+achievementHTML(record.ach,true);$('#dialog').showModal()}
 function showTeams(){$('#dialogTitle').textContent='VCT 战队库';let count=Object.values(REGIONS).reduce((n,v)=>n+v.teams.length+v.extra.length,0);$('#dialogContent').innerHTML='<p class="sub">四大赛区 · '+count+' 支战队</p>'+Object.entries(REGIONS).map(([k,v])=>'<section class="teamlist"><h3 class="region-heading" style="--region-color:'+REGION_MEDALS[k].color+'">'+emblem(REGION_MEDALS[k].mark)+v.name+'</h3><div class="teamgrid">'+[...v.teams,...v.extra].map(t=>'<div class="team-tile">'+clubBadge(t)+'<b>'+teamCode(t)+'</b><span>'+t.split('|')[1]+'</span>'+(ROSTERS[teamCode(t)]?'<small>'+ROSTERS[teamCode(t)].join(' · ')+'</small>':'')+'</div>').join('')+'</div></section>').join('')+'<div class="source-links"><a href="https://valorantesports.com/en-US/season/115571062868511862/handbook" target="_blank" rel="noopener">2026 官方赛制及战队</a><a href="https://valorantesports.com/en-US/valorantesports/partner-teams" target="_blank" rel="noopener">2027 伙伴战队</a><a href="https://valorantesports.com/en-US/news/vct-2026-season-start-eyntk" target="_blank" rel="noopener">Challengers 晋级规则</a></div>';$('#dialog').showModal()}
-function restart(){clearInterval(timer);timer=null;state=null;selected=[];rerolls=0;boxReveal=null;logFilter='all';drawn=draw();alloc=[0,0,0,0,0];renderTalent();window.scrollTo({top:0})}
+function restart(){clearInterval(timer);timer=null;state=null;lastRenderedLog=0;pageEvents=[];selected=[];rerolls=0;boxReveal=null;logFilter='all';drawn=draw();alloc=[0,0,0,0,0];renderTalent();window.scrollTo({top:0})}
 $('#records').onclick=showRecords;$('#teams').onclick=showTeams;$('#closeDialog').onclick=()=>$('#dialog').close();$('#home').onclick=e=>{e.preventDefault();if(stage==='career'){if(!confirm('退出当前生涯并重新抽取天赋？'))return}restart()};updateRecords();restart();
 </script>
 </body></html>
